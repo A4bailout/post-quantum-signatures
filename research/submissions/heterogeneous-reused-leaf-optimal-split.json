@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Optimal split between two heterogeneous reused WOTS+C leaves is a hazard threshold (formal)",
+  "claim": "HeteroAlloc.result, core Lean 4.36.0, imports [], dependencies []. Two reused WOTS+C leaves have exposure lists A and B (finite nonempty lists of rationals in (0,1), the pr-123/pr-220/pr-296 exposure model; the lists may differ, as for different reuse counts). Spending q of a budget Q of fresh uniform query codewords on A and Q-q on B, both leaves fail with probability failAll A B Q q = failP q A * failP (Q-q) B, so at least one forges with probability 1 - failAll. For every q <= Q, q is optimal (minimizes failAll over all splits) if and only if neither one-query transfer improves it, exactly: q = 0 or hazard (Q-q) B <= hazard (q-1) A, and q = Q or hazard q A <= hazard (Q-q-1) B, where hazard is the conditional next-query forgery probability after failures. An optimal split exists for every budget. For identical leaves A = B every balanced split (2q = Q, 2q = Q+1 or 2q+1 = Q) is optimal, so spreading is recovered for this objective. For heterogeneous leaves balanced can be strictly wrong: at deterministic exposures 1/2 against 1/4 with Q = 2, failAll is 9/16, 3/8, 1/4 at q = 0, 1, 2, so concentrating both queries on the hotter leaf is the unique optimum and the balanced split q = 1 is not optimal. Proof: hazard antitone (posterior-variance drop, adapted from the credited hazard record), tangent bounds failP(q+d) >= failP(q)(1-t)^d when hazard q <= t and failP(q+d) <= failP(q)(1-t)^d when t is at most every intervening hazard, multiplied across the two leaves; necessity by the strict one-query transfer computation.",
+  "novelty": "This closes two named limitation gaps at once. The credited balanced-multitarget-query-allocation (PR #1273) proves spreading optimal for identical leaves and the expected-number objective, and states it does not cover heterogeneous leaves with different exposure distributions or the probability of forging at least one leaf. The credited conditional-forgery-hazard-reused-leaf (PR #1299) proves the single-leaf hazard law and states cross-leaf allocation is not covered. Here the objective is at-least-one, the leaves are heterogeneous, and the answer is not balanced spreading but an exact hazard-threshold characterization, with a strict counterexample to balancing (1/4 against 3/8 at Q = 2). The identical-leaf balanced law for this objective is recovered as a corollary, so the threshold condition is the common exact form. Fresh sweep 2026-12-14 at research head 8243aa96b385e17ef14878d73f2e9c62d3de4d82 (683 credited submissions full-text, 1559 PRs title+body, 506 open): 'hazard threshold' and 'at least one forgery' occur nowhere; 'cross-leaf allocation' only in PR #1299; 'heterogeneous leaves' only in PR #1273 and an unrelated quorum record; figures 9/16 and 3/8 return only unrelated topics. Slug paths return 404 on research. No changelog file exists on the research tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+      "relationship": "Credited balanced-multitarget-query-allocation: identical leaves, expected forged leaves objective, spreading optimal. Its limitations name heterogeneous leaves and the at-least-one objective as not covered; this record closes that case and shows balancing can be strictly wrong there. Not a dependency; no theorem of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1299",
+      "relationship": "Credited conditional-forgery-hazard-reused-leaf: single-leaf hazard antitone law. Its limitations name cross-leaf allocation as not covered. Hazard definitions and the antitone proof shape are adapted from it, as the bundle header states; not a dependency, no theorem of it is used."
+    }
+  ],
+  "research_direction": "Multi-target query allocation against reused WOTS+C leaves with different exposure distributions, at-least-one forgery objective.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-14 the credited post-quantum-signatures records were mined for limitation gaps; PR #1273 states heterogeneous leaves and the at-least-one objective are not covered and PR #1299 states cross-leaf allocation is not covered. A fresh full-text and PR title/body sweep at research head 8243aa96b385e17ef14878d73f2e9c62d3de4d82 found no credited or open record stating the heterogeneous at-least-one optimum. The proof is core Lean over rationals, checked standalone with Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/heterogeneous-reused-leaf-optimal-split.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/heterogeneous-reused-leaf-optimal-split.json --lean, or pnp preflight on the PR. Source also kernel-checks standalone with bare Lean 4.36.0 (zero imports): lean on the bundle source exits 0; #print axioms for HeteroAlloc.result gives exactly propext, Classical.choice, Quot.sound. A Python brute-force oracle over 500 random exposure-list pairs (budgets up to 12, exact rationals) confirmed the hazard-threshold conditions hold exactly at the optimal splits."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The statement, proof and this record were produced by an AI agent acting for the wallet holder, who directed the submission. The exposure model is from pr-123/pr-220/pr-296 and the hazard definitions and antitone proof shape are adapted from the credited PR #1299 record, as the bundle header states; no theorem of another record is used and there are no dependencies."
+  },
+  "limitations": "Two leaves only: for more leaves the pairwise hazard-threshold condition is necessary by the same transfer argument but the sufficiency theorem here is stated for two. Classical independent fresh uniform query codewords; exposure fractions in (0,1), so degenerate e = 0 or e = 1 outcomes and adaptive querying conditioned on failures are not covered. The lists abstract the exposure distribution: p_r and mu_r for leanXMSS (4,58,106), leanSPHINCS (4,64,128) and C13 (8,43,151) are not recomputed, and no chain-preimage, digest-collision, QROM or full EUF-CMA claim is made. No signature parameter set is claimed: no 5-tuple and no FORS predicate is asserted."
+}
