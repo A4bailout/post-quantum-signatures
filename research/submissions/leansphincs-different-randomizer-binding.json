@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS different-randomizer binding at one index: collision, lowered digit, or pure graft (formal)",
+  "claim": "SphincsDiffRho.result, over the pinned Statement.LeanSphincs (leanVM@b813e679), every function pi in place of the permutation (Id monad), every public key (P, root) and one message M. Two accepted field-level signatures s false and s true with different randomizers whose message digests give one index idx, with FORS leaf selections sel b arbitrary and possibly different, are named by their transcript values: W b kappa z the fold of FORS tree kappa to height z (its root at forsTreeHeight), r b 0 the FORS key, and per layer l the encoding digest g b l of (r b l, counter), its codeword x b l, the recovered chain ends E b l, the one-time leaf L b l and the tree root r b (l+1). (A) One of these holds: two different FORS roots payloads with one FORS key r false 0 = r true 0; or at a layer l, a tree node whose two payloads differ and whose values agree, two different chain-end payloads with one leaf, a chain step t at or above both openings where the two walks differ and hash alike, a chain that s true opens below s false whose value walks onto s false's opened value (a lowered-digit chain preimage), or two different encoding payloads (root, counter) with one encoding digest, which covers r false 0 != r true 0, layer 0 signing two different FORS keys at one one-time key; or the pure randomizer graft: the layer signatures agree, the FORS openings recover the same 24 roots and the same FORS key, so the signatures differ only in the randomizer and in FORS opening fields over those roots. (B) Conversely, replacing s false's randomizer by any rho' whose digest under (P, root, M) keeps the index idx, with any FORS opening recovering the same FORS key r false 0 at the new selection, keeps verifyFields true, and the result is a different signature when rho' differs. Consequence: because of this, an auditor can decide that a second accepted leanSPHINCS signature of one message at one index under a fresh randomizer, a position reachable by about 2^26 randomizer trials on the 26-bit index, either is a pure graft over the same FORS roots or locates a named collision, encoding collision or lowered-digit chain preimage in its own transcript, so changing the randomizer buys no escape from position binding.",
+  "novelty": "This closes limitation (2) of credited leansphincs-ots-transcript-binding (PR #1104), quoted: 'One randomizer only: with a different randomizer either the message digest collides or the second signature opens another index and other FORS leaves; neither is covered.' This is exactly the uncovered same-index case: different randomizer, same idx, other FORS leaves, sel and r 0 may both differ, layer 0 signs two roots at one one-time key. The same-selection subcase alone would be a corollary of PR #1104 and is not claimed. Nearest credited neighbours: PR #1104 fixes one randomizer and states no different-randomizer extraction; leanxmss-different-randomizer-binding (PR #1136) is shape precedent for leanXMSS only, no FORS or hypertree; leansphincs-leaf-equivocation (PR #994) stops at the one-time leaf, no encoding, chain or lowered-digit extraction; leansphincs-message-binding (PR #626) varies message at fixed randomizer; PR #507 and PR #524 are honest-key extraction and graft sufficiency, neither a two-signature different-randomizer extraction for every key. Sweep 2026-12-14: credited records and all PR titles and bodies searched, 'different randomizer' only in merged PRs #1136, #1104, #1052, no open duplicate, slug paths 404. Fresh open sweep 2026-12-17: 487 open, slug and theorem 0 hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1104",
+      "relationship": "Credited leansphincs-ots-transcript-binding (one randomizer); its limitation (2) names this case. Helper shapes adapted; not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/994",
+      "relationship": "Credited leansphincs-leaf-equivocation: position binding to the one-time leaf. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1136",
+      "relationship": "Credited leanxmss-different-randomizer-binding: shape precedent, no FORS or hypertree. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/626",
+      "relationship": "Credited leansphincs-message-binding: message read through (index, FORS key), fixed randomizer. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/507",
+      "relationship": "Credited leansphincs-opening-binding: extraction against the honest key. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/524",
+      "relationship": "Credited leansphincs-fors-recombination-forgery: graft sufficiency. Not a dependency."
+    }
+  ],
+  "research_direction": "Different-randomizer binding of pinned leanSPHINCS at one index: located collisions, lowered digit, pure graft.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM formal statement library: Statement.LeanSphincs",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "leanSPHINCS verifier verifyFields and the definitions the proof unfolds (messageDigest, forsRecover, verifyLayers, otsLeaf, encode, recoverChain, chainWalk, leafHash, treeFold, nodePayload).",
+        "priority_evidence": "Pinned at b813e679 in the Policy v7 image."
+      }
+    ],
+    "discovery_basis": "Mined credited records for limitation gaps on 2026-12-14; PR #1104 limitation (2) leaves this case uncovered, and a full-text plus PR sweep at head 43875a9cf15a4198fd4dd5e5f83e2d2b27d98157 found no credited or open record stating it. Checked as a Lean 4.36.0 replica, definitions restated in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-different-randomizer-binding.json",
+    "reproduce": "pnp check research/submissions/leansphincs-different-randomizer-binding.json --lean (Policy v7; no dependencies; SphincsDiffRho.result). Imports Statement.LeanSphincs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, assembly, graft converse and record produced by an AI agent for the wallet holder, who directed the submission. Verifier is leanVM Statement.LeanSphincs; helper shapes adapted from PR #1104 and PR #994 as the header states; no other theorem used, no dependencies."
+  },
+  "limitations": "Same index only: a second signature at a different index, opening another FORS instance and other one-time keys, is not covered, and no grinding-cost or probability bound is proved; the 2^26 figure is prose from the 26-bit index. The graft escape is real and named, not excluded: FORS openings at different leaves recovering the same roots, with the same layer signatures, give an accepted signature under a fresh randomizer with no collision claimed, and same-leaf opening differences over equal roots are absorbed into that case rather than extracted. (A) and (B) are not an iff: deeper chain collisions, collisions between values neither signature reveals, and the FORS roots collision are located by (A) but grafted by no part of (B). Stated on verifyFields (SignatureFields) for every key and every permutation function in the Id monad; the byte encoding and its round trip are not part of the statement. The official verifier check has not yet run on this exact artifact; it was checked as a Lean 4.36.0 replica with the pinned definitions restated in core Lean, a dummy keccakHash, a List-sum digitSum, and the digit-sum lower lemma as a named stand-in axiom in the replica only (its bundle proof uses Finset.sum_lt_sum as in PR #1104); replica axioms are propext, Classical.choice, Quot.sound and that stand-in, with no sorryAx."
+}
