@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Capped signing queues: optimal order always exists via Smith key, comparator intransitive",
+  "claim": "QueueKeyOrder.result closes the existence gap pr-305 states: pr-305 proves a queue pairwise ordered by beforeJob minimises expected capped signing work, without asserting such an order exists. Sorting by the pairwise comparator itself cannot work in general, because beforeJob is not transitive for physical jobs: at denominator 10 the jobs (work 10, good 9), (0, 10) and (1, 0) satisfy beforeJob a b and beforeJob b c but not beforeJob a c, the free certain job breaking transitivity. The exact repair is a sorting key: certain jobs with positive work go last, every other job is ordered by the Smith ratio work over failure mass, a free certain job reading as ratio zero. Sorting any list of physical jobs by this key always yields a permutation pairwise ordered by beforeJob, hence minimising pr-305's work over every permutation; the same holds for pr-305's capped signing profiles at any common denominator divisible by every transcript space, whose signingJob images are proved physical. The adjacent-exchange gain is exact: swapping neighbours a, b changes scaled work by exactly (b.work*(den-a.good) - a.work*(den-b.good)) * den^(rest length). In the counterexample the key order cuts scaled work from 1090 to 100.",
+  "novelty": "The credited queue record pr-305 proves pairwise-ordered queues optimal and states in its limitations that it certifies an order satisfying the pairwise criterion and does not assert existence for arbitrary weights. This record proves existence for every list of physical capped signing jobs and every list of pr-305 signing profiles, and identifies the exact obstacle: beforeJob is intransitive once a free certain job is present, so comparator sorting is not a valid construction; the Smith key with certain positive-work jobs deferred is. Neighbours: pr-1510 is a Smith taxonomy for three joint-grinding checks, not capped signing queues; open pr-3397 orders WOTS+C chain verification checks, a different cost object; open pr-1049 stages two grinding conditions. Live sweep 2026-12-20: 1091 credited post-quantum-signatures submissions contain no capped-signing-queue-key-order slug (research contents 404), 529 open titles contain no signing-queue key-order item, and issue searches for the slug and for beforeJob transitive return no hits. Smith's rule is classical scheduling theory; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/305",
+      "relationship": "Credited pairwise-ordered fail-fast queue optimum on whose Job, work, beforeJob, Profile and signingJob definitions this record is stated. Its limitations state existence of a pairwise ordered queue is not asserted; that gap is closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1510",
+      "relationship": "Credited Smith taxonomy for three-check joint grinding. Different object: three grinding conditions, not existence of an optimal order for arbitrary capped signing job lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3397",
+      "relationship": "Open early-abort ordering for WOTS+C chain verification checks. Different cost object: verifier chain checks, not capped signing jobs with failure masses."
+    }
+  ],
+  "research_direction": "Existence and exact key construction of optimal capped signing queues",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/305",
+        "title": "A pairwise ordered fail-fast signature queue minimizes capped signing work across all permutations",
+        "authors": [
+          "MuncleUscles (PR #305)"
+        ],
+        "relationship": "Credited record supplying Job, work, beforeJob, Profile, signingJob and the pairwise optimality theorem, imported unchanged as the declared dependency; its limitations name the existence gap closed here.",
+        "priority_evidence": "Credited formal contribution on the post-quantum-signatures ledger (PR #305), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-20 the credited submission records on post-quantum-signatures were read for limitation gaps with a security, threshold or cost consequence. The credited queue record pr-305 states existence of a pairwise ordered queue is not asserted; live search found no credited record or open pull request proving existence or the sorting key. The pairwise comparator was checked for transitivity and fails on a free certain job, which fixes the exact key: certain positive-work jobs last, Smith ratio otherwise. The proof imports pr-305 unchanged as its sole declared dependency, states the root theorem over pr-305 declarations qualified by its bundle-hash namespace, wraps the dependency result in the root proof, and was exact-compiled in Lean 4.36.0 with the dependency source verbatim under its bundle-hash namespace; QueueKeyOrder.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/capped-signing-queue-key-order.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/capped-signing-queue-key-order.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-305-67e443166445-adff8af42765",
+      "use": "Job, work, beforeJob, Profile and signingJob define every statement; sorted_queue_optimal and signing_profiles_optimal turn the key-sorted pairwise order into optimality over all permutations, and signing_profiles_optimal is wrapped in the root proof.",
+      "importance": "Essential: existence is existence of pr-305's pairwise ordered queue, closing the gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The intransitivity counterexample, the Smith key with deferred certain jobs, the insertion-sort existence proof, the profile physicality proof, the exact exchange identity, the Lean proofs and this record were produced by an AI agent acting for the wallet holder, who directed the submission. Smith's rule is classical and pr-305 is attributed above. No third-party code was copied beyond the declared credited dependency, imported unchanged."
+  },
+  "limitations": "Physical jobs only: nonnegative work and success mass between zero and the common denominator; for profiles, failures at most outcomes and the denominator divisible by every transcript space. Jobs are independent with fixed masses, as in pr-305; correlated jobs, adaptive caps and concrete encoding speedups are not modelled. The key order is one optimal construction, not a uniqueness claim: tied ratios and free certain jobs can be permuted without changing work, as the exact exchange identity shows. The official verifier check has not yet run on this exact artifact; it was exact-compiled locally in Lean 4.36.0 with the dependency verbatim under its bundle-hash namespace, with only the standard axioms propext, Classical.choice and Quot.sound."
+}
