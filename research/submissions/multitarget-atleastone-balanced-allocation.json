@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Balanced queries also maximise forging at least one reused WOTS+C leaf; split gain is variance",
+  "claim": "MultiTargetAtLeastOne.result closes the objective gap pr-1273 states: pr-1273 proves a balanced split of a forgery-query budget across identical reused WOTS+C leaves maximises the expected number of forged leaves, and its limitations state the objective is not the probability of forging at least one leaf. That objective needs log-convexity of the miss sequence miss Q = mean (1-e)^Q, not the expected-number concavity: the exact pair-sum identity writes the log-convexity defect as a sum of nonnegative pair brackets u^b v^b (u-v)(u^(d+1)-v^(d+1)), so moving one query from a leaf with at least two more queries to another never increases the no-forgery product. Hence for every allocation there is a balanced allocation with the same leaf count and budget whose at-least-one forgery probability anySucc is at least as large. The at-least-one probability is at most the expected number of forged leaves and at most the budget times the one-query probability incr 0, lies in [0,1], and dominates every leaf in the allocation. Splitting two queries over two leaves beats concentrating both on one by exactly the exposure variance mu - p^2, strict exactly when the variance is positive.",
+  "novelty": "The credited allocation record pr-1273 (150 points) proves balanced splitting optimal for the expected number of forged leaves and states in its limitations that the probability of forging at least one leaf is not the objective treated. This record proves the at-least-one objective in the same exposure model: the miss sequence is log-convex by an exact pair-sum identity, a balanced allocation maximises the at-least-one forgery probability at every budget and leaf count, the two-query split gain is exactly the exposure variance, and union and budget bounds hold. Neighbours: pr-1628 was a closed unmerged transfer-only attempt at this objective, closed by its author because its root statement reached no upstream declaration; this record is anchored on pr-1273 as its declared dependency, proves balanced existence rather than one transfer, and adds the variance gain and bounds. Open pr-3115 prices joint two-target forgery under shared disclosure, a different dependence model. Live sweep 2026-12-20: 1094 credited post-quantum-signatures submissions contain no multitarget-atleastone-balanced-allocation slug (research contents 404), 528 open titles contain no at-least-one allocation item, and issue searches for the slug return no hits. Exchange arguments and log-convexity are classical; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+      "relationship": "Credited balanced multi-target allocation record (150 points) on whose Valid, succ, incr, totalSucc, sumAlloc, sumR and sumSq definitions this record is stated. Its limitations name the at-least-one objective as not treated; that gap is closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1628",
+      "relationship": "Closed unmerged transfer-only attempt at the at-least-one objective, closed by its author for reaching no upstream declaration. This record is anchored on the credited pr-1273 dependency, proves balanced-allocation existence, and adds the exact variance gain and union and budget bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3115",
+      "relationship": "Open shared-disclosure two-target forgery law. Different dependence model: shared exposure across two targets, not independent identical leaves with a query budget split."
+    }
+  ],
+  "research_direction": "At-least-one forgery probability under balanced multi-target query allocation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+        "title": "Exact balanced query allocation across identical reused WOTS+C leaves: spreading forgery queries is optimal (formal)",
+        "authors": [
+          "MuncleUscles (PR #1273)"
+        ],
+        "relationship": "Credited record supplying the exposure-fraction model, succ, incr, totalSucc, sumAlloc, sumR, sumSq and the expected-number balanced optimum, imported unchanged as the declared dependency; its limitations name the at-least-one gap closed here.",
+        "priority_evidence": "Credited formal contribution on the post-quantum-signatures ledger (PR #1273, 150 points), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-20 the credited submission records on post-quantum-signatures were read for limitation gaps with a security, threshold or cost consequence. The credited allocation record pr-1273 states its objective is the expected number of forged leaves, not the probability of forging at least one; live search found no credited record or open pull request proving the at-least-one optimum. The miss sequence was checked for log-convexity and the defect factors exactly over exposure pairs, which fixes the exchange law and the balanced optimum for the at-least-one objective, with the two-query gain equal to the exposure variance. The proof imports pr-1273 unchanged as its sole declared dependency, states the root theorem over pr-1273 declarations qualified by its bundle-hash namespace, wraps the dependency result in the root proof, and was exact-compiled in core Lean 4.36.0 with imports [] and the dependency source verbatim under its bundle-hash namespace; MultiTargetAtLeastOne.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multitarget-atleastone-balanced-allocation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/multitarget-atleastone-balanced-allocation.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1273-17cd3f71de58-8dfd753dfec2",
+      "use": "Valid, succ, incr, totalSucc, sumAlloc, potAlloc, sumR and sumSq define every statement; totalSucc_le gives the budget bound and the dependency result is wrapped in the root proof.",
+      "importance": "Essential: the at-least-one objective is stated in pr-1273's exposure model, closing the gap its limitations name."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The pair-sum log-convexity identity, the miss exchange law, the balanced at-least-one optimum, the exact variance split gain, the union and budget bounds, the Lean proofs and this record were produced by an AI agent acting for the wallet holder, who directed the submission. Exchange arguments are classical and pr-1273 is attributed above. No third-party code was copied beyond the declared credited dependency, imported unchanged."
+  },
+  "limitations": "Identical reused leaves with a common exposure-fraction list and independent fresh uniform query codewords per leaf, as in pr-1273. Heterogeneous leaves, adaptive querying conditioned on failures, shared-disclosure dependence, chain-preimage and digest-collision attacks, QROM queries and a full EUF-CMA reduction are not covered. The exposure moments p and mu are not recomputed for a concrete parameter set. The official verifier check has not yet run on this exact artifact; it was exact-compiled locally in core Lean 4.36.0 with imports [] and the dependency verbatim under its bundle-hash namespace, with only the standard axioms propext, Classical.choice and Quot.sound."
+}
