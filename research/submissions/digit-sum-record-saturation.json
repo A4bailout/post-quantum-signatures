@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Strict-record saturation exact law in [1,H_N], pair digit-sum 3113/1040 (formal)",
+  "claim": "DigitSumRecord.result: for every t>0, every N>0 and score s:Fin N->Nat, (strictTot s t : Rat)/N^t = saturation s - sum_a ((below s a/N)^t/(N-below s a)), 1<=saturation s, saturation s=1 iff s is constant, saturation s<=harmN, and saturation s=harmN iff s is injective; and saturation pairScore=3113/1040 for pairScore on Fin HashSig.chainLength x Fin HashSig.chainLength, pairScore a=a.1.val+a.2.val. Consequence: strict-record grinding saturation is exactly classified between the constant-score floor 1 and the injective harmonic ceiling H_N, with the pinned digit-pair value 3113/1040.",
+  "novelty": "Successor angle to merged PR #2241, whose digit-sum coupling left the general saturation law unstated: for every finite attempt set and score, strict-record saturation lies in [1,H_N] with both iff boundaries (constant iff 1, injective iff H_N), plus the exact pairScore value 3113/1040 at pinned HashSig.chainLength. Nearest open neighbours read in full 2026-12-25: #2709 is a layer record census and #4620 a top-k cutoff law, neither states attempt saturation or its boundaries. Dependencies empty; no parent artifact counted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2241",
+      "relationship": "Merged parent digit-sum record work; stated coupling limitation this general saturation law closes. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2709",
+      "relationship": "Open strict/weak left-to-right record census of pinned layers; disjoint, no attempt saturation. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4620",
+      "relationship": "Open exact k-th smallest/top-k cutoff law for signer grinding; disjoint. Not a dependency."
+    }
+  ],
+  "research_direction": "Exact strict-record saturation classification anchored at pinned HashSig.chainLength digit pairs.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2241",
+        "title": "Merged digit-sum record-breaking grinding record",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Parent ground and stated limitation; helper shapes slimmed, dependencies removed.",
+        "priority_evidence": "Merged PR #2241, read in full 2026-12-25."
+      }
+    ],
+    "discovery_basis": "Slimmed 2026-12-25 from the digit-sum bundle: weak/pair-strict/uniform/single-digit clauses and the PR #2241 dependency dropped, deps empty, root flattened to six conjuncts and bounded to Fin N scores. Replica compile exit 0, canonical rendered 6534."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/digit-sum-record-saturation.json",
+    "reproduce": "pnp check research/submissions/digit-sum-record-saturation.json --lean (no dependencies; DigitSumRecord.result). Imports Statement.HashSignatures, Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof slimming and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Strict records only; weak/tie records are not claimed. The general law is classical finite-score record theory anchored by pairScore at HashSig.chainLength; no grinding-cost, probability-of-success, or signature-security bound is proved. Root is bounded to Fin N scores."
+}
