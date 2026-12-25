@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio vector-commitment non-adaptive check: partial-table checkOn acceptance iff check accepts under every total oracle extension (formal)",
+  "claim": "Contribution.result proves the exact total-extension characterization of partial-table acceptance for the pinned VCVio@de1c84d6 declarations VectorCommitment.NonadaptiveCheck.checkOn, VectorCommitment.check and VectorCommitment.fixedOracleImpl (imports [VCVio.CryptoFoundations.VectorCommitment.NonadaptiveCheck]). For every vector commitment vc with a non-adaptive check h, every partial answer table D : X -> Option Y over decidable input and answer types with Y nontrivial, and every commitment, partial opened-answer vector and proof, h.checkOn D cm ans pf = true if and only if for every total oracle function H : X -> Y extending D (D x = some y implies H x = y), simulateQ (fixedOracleImpl H) (vc.check cm ans pf) = pure true. Forward, every logged query answer is already recorded in D, hence in every completion, so the recheck accepts. Conversely, if the log does not parse the default completion rejects, and any logged entry missing from D or conflicting with D is refuted by an explicit total extension whose value at that input differs from the logged answer, which is exactly where nontriviality of Y is used. A compressed-oracle database or extractor that holds only a partial hash table may therefore read checkOn acceptance as acceptance of the Merkle-style opening check under every completion of the oracle, with no additional hypothesis. The root statement quantifies the pinned checkOn and check declarations themselves, with no self-defined declaration. No sorry/native_decide/bv_decide.",
+  "novelty": "Upstream NonadaptiveCheck proves checkOn against a total table (checkOn_some) and that the check against a fixed function returns that total-table value (simulateQ_check), plus the qVC log-length bound; no partial-table characterization is proved there. This is that characterization as an exact iff against every total extension of the partial table, the interface a compressed-oracle or QROM extractor holding only recorded hash answers needs when it accepts an opening against its database. Three-gate search 2026-12-25: GitHub PR search in this track for NonadaptiveCheck and for checkOn both return 0; VectorCommitment returns only closed #3939 (perfect position binding iff check never accepts conflicting openings), #4239 (deterministic completeness) and #3126 (Sigma repetition), none about checkOn or table extension. Credited research-tree submissions (1,418) contain no checkon or nonadaptive slug; nearest are vc-position-binding-frontier, vc-partialvec-conflict-common-extension-exact and vcvio-vector-commitment-completeness-all-distributions-exact-iff, disclosed in prior_art. The bricks index (5,251 bricks, 2026-12-24) has no NonadaptiveCheck brick; its only checkOn brick is SaltedMerkle.checkOn (pr-3113), a salted Merkle opening check, disclosed in prior_art. Distinct from the HashSig collector, first-success, natToBytesBE encoding-split, SHA-2 schedule, PerfectMerkleTree auth-path and Sigma HVZK families.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 VectorCommitment.NonadaptiveCheck (checkOn, checkOn_some, simulateQ_check, length_le_of_card_le)",
+      "relationship": "Pinned upstream declarations used as root anchors. Upstream evaluates checkOn only against a total table and bounds the log length; acceptance against a partial table characterized by every total extension, with the refuting completion for a missing or conflicting entry, is proved here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 VectorCommitment (check, fixedOracleImpl, simulateQ_fixedOracleImpl_liftComp)",
+      "relationship": "Pinned check computation and fixed-oracle implementation quantified in the root. Upstream evaluates coin-free computations against a fixed function; here that evaluation, over all completions of a partial table, is shown equivalent to partial-table acceptance."
+    },
+    {
+      "reference": "Vector-commitment perfect position binding frontier (credited, vc-position-binding-frontier; closed PR #3939) and deterministic completeness (closed PR #4239)",
+      "relationship": "Position binding as absence of conflicting accepted openings, and completeness of the deterministic form. Here neither binding nor completeness: the exact meaning of one non-adaptive check accepting against a partial table."
+    },
+    {
+      "reference": "PartialVec conflict common-extension exact frontier (credited, vc-partialvec-conflict-common-extension-exact) and vector-commitment completeness all-distributions iff (credited, vcvio-vector-commitment-completeness-all-distributions-exact-iff)",
+      "relationship": "Common extensions of partial opened-answer vectors, and completeness over oracle distributions. Here extensions are of the partial oracle answer table D, and the statement is acceptance of a fixed check under every total completion, not a property of answer vectors or of honest openings."
+    },
+    {
+      "reference": "Salted Merkle opening check exact frontier (credited brick pr-3113, SaltedMerkle.checkOn)",
+      "relationship": "Acceptance characterization for the salted Merkle tree's own checkOn against a partial table, in terms of its leaf logs. Here the generic VectorCommitment.NonadaptiveCheck.checkOn of ePrint 2025/2166 Def 8.1, characterized against the actual vc.check computation under every total oracle extension rather than by leaf-log membership."
+    }
+  ],
+  "research_direction": "Exact partial-table acceptance laws for pinned VCVio non-adaptive vector-commitment checks under total oracle extension",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-25: GitHub PR search in MuncleUscles/post-quantum-signatures: NonadaptiveCheck 0, checkOn 0, VectorCommitment 3 closed (#3939 position binding, #4239 deterministic completeness, #3126 Sigma repetition), all disclosed; credited research-tree submissions 1,418 via git tree, no checkon/nonadaptive slug, nearest vc-position-binding-frontier, vc-partialvec-conflict-common-extension-exact and vcvio-vector-commitment-completeness-all-distributions-exact-iff disclosed in prior_art; bricks index 5,251 bricks generated 2026-12-24T21:44Z: NonadaptiveCheck 0 hits, checkOn only SaltedMerkle.checkOn pr-3113 disclosed, VectorCommitment bricks are the completeness iff pr-4003 and PartialVec conflict. Chosen as a layer-18 reserve in a family distinct from HashSig collector/foldpath, first-success, natToBytesBE split, SHA-2 schedule, PerfectMerkleTree auth-path stacking and Sigma HVZK transport, following the 2026-12-23 audit direction: root quantifies pinned VectorCommitment.NonadaptiveCheck.checkOn and VectorCommitment.check at VCVio@de1c84d6 (policy pin, local package at that commit) with a compressed-oracle partial-table downstream consumer. Proof written from scratch, verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio imports (module built locally), axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering about 1.3KB."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-vc-checkon-total-extension-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-vc-checkon-total-extension-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact total-extension characterization of partial-table acceptance for VectorCommitment.NonadaptiveCheck.checkOn: checkOn against a partial answer table accepts iff the actual vc.check accepts under every total oracle function extending the table, with an explicit refuting completion for any missing or conflicting logged entry (nontrivial answer type), so a compressed-oracle database can read partial-table acceptance as acceptance under every oracle completion; no self-defined declarations in the root; verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio imports, axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering about 1.3KB, no sorry/native_decide/bv_decide and no simpa. AI-assisted formalization."
+  },
+  "limitations": "Decidable input and answer types and a nontrivial answer type Y, for an arbitrary vector commitment equipped with a NonadaptiveCheck, at every commitment, partial opened-answer vector and proof. Nontriviality is sharp for the refuting completion: with a subsingleton answer type a missing logged entry cannot be contradicted by any completion. Adaptive checks whose query log depends on oracle answers, and the position-binding and hiding games built on this acceptance notion, are adjacent interfaces."
+}
