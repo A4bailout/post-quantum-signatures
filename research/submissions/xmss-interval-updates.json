@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "When per-signature byte updates are globally optimal for EthLib XMSS claim-set entries",
+  "claim": "IntervalUpdate.result proves that optimizing each signature independently gives the global minimum interval update cost for every pair of aligned EthLib claim-set streams exactly when the header charge h is at most 64 bytes. Each row fixes its key and message and supplies old and new signature bytes. A plan marks any bytes to write, must include every difference, and pays one byte per marked position plus h for each maximal marked run. For every budget the theorem compares existence of a global plan with the summed costs of a two-state fold over individual signatures.",
+  "novelty": "The checker can calculate the optimum without concatenating the proof streams when h is small. The proof first certifies the fold against arbitrary masks in both directions. The gap between a fresh write and a prepaid continuation is bounded by h. The native 32-byte key and 32-byte message therefore remove the benefit of an incoming run at every entry boundary for h at most 64. Sharpness uses two full-sized signatures with changes at the last and first adjacent payload endpoints. At h = 65 one 66-byte write costs 131 while separate single-byte writes cost 132. No assumption that masks only write changed bytes is needed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Establishes entry and aggregate sizes. Here the position of the invariant fields within each entry determines a sharp cost threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3855",
+      "relationship": "Minimizes extra bytes to resume an interrupted aggregate from cached entries. Here each target byte is fixed and updates may begin anywhere."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4392",
+      "relationship": "Our earlier work selects observations from a noisy draw log under a counter-history constraint. This result concerns serialized bytes and the cost of contiguous writes, without any signer history."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4701",
+      "relationship": "Recovers path fields using surviving archived signatures. The present problem starts with both byte streams and optimizes update intervals without archive loss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4739",
+      "relationship": "Computes which fixed aligned blocks change after copying authentication nodes. Here arbitrary contiguous writes may include equal bytes, and the question is when optimizing separately across entire signatures loses nothing."
+    }
+  ],
+  "research_direction": "Byte-efficient refresh of stored leanXMSS claim-set aggregate encodings",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public library at the pinned revision predates this submission.",
+        "relationship": "The statement compares exact byte pairs from encodeClaimEntry. Its field order, fixed header length and equal signature sizes are used to split the alignment and prove the threshold."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned source, Signatures evidence titles, open PR titles and related submissions on caching, transfer masks, dirty blocks and serialization. The claim is the formal integration and sharp cutoff for this format. No general priority claim for interval optimization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-interval-updates.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-interval-updates.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the specification, fold, optimality proof and sharpness examples for metaremover. Local Lean checks used selected pinned declarations. Full library checks run on the project infrastructure."
+  },
+  "limitations": "This is an encoding and storage result for fixed-order, equal-length streams with unchanged claims. It permits rewriting unchanged bytes. Headers are modeled as a constant natural cost with no maximum run length or alignment restriction. The necessity examples are typed signature bytes with no validity assumption. No assertion about valid resigning, physical device timing, authentication or security."
+}
