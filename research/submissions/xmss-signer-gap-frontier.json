@@ -1,0 +1,67 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact releasable-sequence classification for the pinned EthLib leanXMSS signer: necessity by induction over XmssSignerRun (increasing, first-leaf dichotomy, record-gap rigidity, top-leaf exclusion), sufficiency by an explicit persist/restart/sign schedule, the one- and two-leaf iff readings, and the exact length-versus-floor capacity bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "XmssSignerGap.xmss_signer_gap_frontier. For the pinned EthLib leanXMSS signer (XmssSigner with persisted record and optional memory counter, steps XmssSignerStep, runs XmssSignerRun), the releasable leaf sequences are classified exactly. Necessity: every run releases a strictly increasing list whose first leaf is the memory counter or at/above the record, in which every jump of more than one lands at or above the initial record (below the record the released leaves form a consecutive block with no gaps, since skipping requires a restart and a restart resumes at the record), no released leaf is the top 64-bit value 2^64-1, and the record only moves forward. Sufficiency: every strictly increasing list satisfying the first-leaf condition, the record-gap condition, and the top-leaf exclusion is released by some run, by an explicit persist/restart/sign schedule. The one-leaf case is releasable iff the first-leaf condition and top exclusion hold; the two-leaf case iff additionally the leaves increase and the gap condition holds for the pair. Capacity: a run releasing n leaves from floor a (the smaller of memory and record, or the record when memory is lost) satisfies n + a <= 2^64 - 1.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/xmss-signer-gap-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/xmss-signer-gap-frontier.json --lean under Policy v7. Select XmssSignerGap.xmss_signer_gap_frontier; its conjuncts are run necessity, schedule sufficiency, the one- and two-leaf iff classifications, the length-versus-floor capacity bound."
+  },
+  "kind": "lemma",
+  "limitations": "The classification is for the pinned single-signer step relation: one persisted record, one optional memory counter, atomic persist/sign/crash/restart steps. Concurrent instances sharing a key, storage corruption or rollback of the record itself, and the deployed height-32 lifetime cap are outside the statement; the top-leaf exclusion is the 64-bit counter boundary of the pinned model.",
+  "novelty": "Nearest neighbours classify different quantities of the same signer: released leaves strictly increasing with a count bound (PR 2433), remaining capacity under a record cap (PR 2885), reachable signer states (PR 2837), rollback safety above released leaves (PR 3889), and signer-history equivalence (PR 2944). None characterizes which sequences are releasable. Here the quantity is the language of the pinned run relation itself: gap-rigidity below the persisted record (a jump over unreleased leaves is possible only by restarting at or above the record) against free increasing sequences above it, with the matching schedule construction, so the conditions are exact in both directions rather than a one-sided invariant.",
+  "prior_art": [
+    {
+      "reference": "EthLib leanXMSS signer run releases leaves strictly increasing: count at most final record (closed, PR 2433)",
+      "relationship": "One-sided invariant and count bound for released leaves. Here the exact releasable-sequence language: first-leaf dichotomy, record-gap rigidity, and the converse schedule."
+    },
+    {
+      "reference": "EthLib leanXMSS signer remaining capacity under a record cap, interval-rigid (closed, PR 2885)",
+      "relationship": "Capacity under an externally imposed record cap. Here no cap: the gap structure of releasable sequences and the 64-bit top-leaf boundary."
+    },
+    {
+      "reference": "EthLib leanXMSS signer rollback is safe exactly above every non-maximal released leaf (closed, PR 3889)",
+      "relationship": "Safety of rolling the record back after release. Here which sequences a signer can release at all, before any rollback."
+    },
+    {
+      "reference": "EthLib leanXMSS signer-history equivalence: leaf history iff crashed signer run between the same records (closed, PR 2944)",
+      "relationship": "Equivalence between leaf histories and crashed runs. Here a direct sequence classification of runs from an arbitrary initial signer state, including memory below the record."
+    },
+    {
+      "reference": "Exact XMSS reserve-block frontier for the pinned leaf counter (open, PR 4582)",
+      "relationship": "Block-reservation rounding waste for a counter discipline. Here the pinned signer step relation itself; no reservation block size or waste model is introduced."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched open and closed PRs on post-quantum-signatures via GitHub issue search for XmssSignerRun (14, nearest increasing PR 2433, capacity PR 2885, reachable states PR 2837, history equivalence PR 2944), signer gap leaves (16, no gap classification), consecutive leaves signer record (4), released leaves gap record (1), claimSet (saturated), and XmssSigner (14). Credited slugs in local state contain no signer-gap result; frontier.json has no signer-gap entry. Search is not exhaustive.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Pinned EthLib source at the Policy v7 commit; the signer, its steps and its runs are defined there.",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "relationship": "Defines XmssSigner, XmssSignerStep and XmssSignerRun, the pinned signer whose releasable leaf sequences are classified here.",
+        "title": "EthLib Proofs.Xmss.Leaves: the leanXMSS signer and its runs"
+      },
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for XMSS.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "Background on stateful hash-based signatures and one-time leaf reuse, the hazard the persisted record defends against.",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Stateful XMSS signer semantics: exact releasable leaf sequences of the pinned EthLib signer, gap-rigid below the record",
+  "schema_version": 3,
+  "title": "Exact leanXMSS signer gap frontier: releasable leaf sequences iff increasing, first-leaf and record-gap conditions (formal)"
+}
