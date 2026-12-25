@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact success frontier of pinned EthLib Merkle multiproof rebuild/verify: leaf-covering cut iff, malformed inputs classified (formal)",
+  "research_direction": "EthLib Merkle multiproof verifier audit: exact acceptance frontier for arbitrary supplied entries.",
+  "claim": "MerkleRebuildFrontier.result proves, in Lean 4.36.0 importing EthLib.Cryptography.Merkle.Multiproof from the pinned EthLib (7e6e4b91), the exact success frontier of the upstream multiproof rebuild/verify for arbitrary, including malformed, inputs. The statement uses only upstream declarations (rebuild.go, verify, helpers, Position.IsAncestor) and no candidate-defined model. Clause 1: for every hash into Id, height l, index j and supplied entry list nodes, rebuild.go hash nodes l j succeeds if and only if every leaf <0, j*2^l+i> with i < 2^l has a supplied entry e with the target <l,j> an ancestor of e.1 and e.1 an ancestor of that leaf -- the supplied positions form a leaf-covering cut between target and leaves. Clause 2: verify hash h opened values helperValues succeeds if and only if the same cut condition holds at the root <h,0> for the entries verify actually supplies, namely opened.zip values ++ (helpers h opened).zip helperValues, so zip-truncated opened positions and helper values are classified exactly. Clause 3: opening nothing is always rejected (verify hash h [] values helperValues = pure none) whatever values are sent. Clause 4: success is independent of the hash. Clause 5: adding supplied entries preserves success. Clause 6: a single uncovered leaf forces rebuild.go = pure none. Together these classify duplicates, shadowed entries, entries outside or above the target, and truncated value lists: none of them affect success except through the cut condition, and the values and hash never affect whether verification succeeds, only the root value returned. No upstream numeric constant is assumed; every clause is quantified over hash, height, index and entry lists. No unverified computation is used as evidence.",
+  "novelty": "Swept 2026-12-25 same-hour before submitting: research-branch submission slugs (1481 in the union sweep; head 1719a2b88cfe), all 411 open PR titles against research, and the pinned EthLib Proofs/Merkle/Multiproof theorem lists (Basic/Binding/Trace). Upstream Basic proves only sufficiency for honest inputs: rebuild_go_isSome from a frontier predicate, verify_isSome for nonempty inside opened positions with exact value lengths, and verify_complete/verify_node for consistent values; it has no necessity direction and no malformed-input classification. Closest merged ethlib-merkle-multiproof-verify-sound-complete proves sufficiency under a self-defined Cut predicate with Consistent values, one direction only; here the iff is over the upstream rebuild.go/verify themselves, for arbitrary supplied entries with no consistency or length hypotheses, and the cut condition is stated with the upstream Position.IsAncestor. ethlib-merkle-multiproof-helper-necessity-frontier deletes helpers from an honest supplied set; here arbitrary entries (duplicates, shadowed, outside/above target, zip-truncated) are classified at once. ethlib-merkle-multiproof-soundness-frontier and the binding dichotomy assume antichain/nodup/inside inputs and characterize when accepted values are honest; they do not characterize which malformed proofs can be accepted at all. New here as one package: the rebuild.go success iff, the verify instantiation over the exact zip-truncated supplied entries, empty-opened rejection, hash independence, monotonicity in supplied entries, and uncovered-leaf rejection.",
+  "prior_art": [
+    {
+      "reference": "EthLib pinned Proofs/Merkle/Multiproof/Basic (rebuild_go_isSome, verify_isSome, verify_complete)",
+      "relationship": "Sufficiency only, for honest inputs: a frontier predicate implies rebuild succeeds; nonempty inside opened positions with exact value lengths imply verify succeeds. No necessity direction and no malformed-input classification; this result is the exact iff for arbitrary supplied entries."
+    },
+    {
+      "reference": "post-quantum-signatures merged ethlib-merkle-multiproof-verify-sound-complete",
+      "relationship": "Sufficiency under a self-defined Cut predicate with Consistent values, one direction. Here the iff is over upstream rebuild.go/verify themselves with no consistency or length hypotheses, cut stated via upstream Position.IsAncestor."
+    },
+    {
+      "reference": "post-quantum-signatures merged ethlib-merkle-multiproof-helper-necessity-frontier",
+      "relationship": "Deleting helpers from an honest supplied set. Here arbitrary entries -- duplicates, shadowed, outside/above target, zip-truncated -- are classified at once by the cut condition."
+    },
+    {
+      "reference": "post-quantum-signatures merged ethlib-merkle-multiproof-soundness-frontier",
+      "relationship": "Under antichain/nodup/inside hypotheses, characterizes when accepted values are honest-or-collision. It does not characterize which malformed proofs can be accepted; that acceptance frontier is proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art sweep performed 2026-12-25 as described in novelty: research-branch submission slugs (1481 union; head 1719a2b88cfe), all 411 open PR titles against research, keyword counts over titles (merkle/multiproof/rebuild/isSome/leaf-cover), and the pinned EthLib Proofs/Merkle/Multiproof/{Basic,Binding,Trace} theorem lists read at EthLib@7e6e4b91 to confirm upstream proves sufficiency for honest inputs only. The frontier was derived by unfolding the upstream rebuild.go recursion (lookup at target, else partition by Position.covers on the left child and recurse) and formalized from scratch against the pinned EthLib.Cryptography.Merkle.Tree/Multiproof module text; no external code or text was copied into the proof. Local compilation used the exact pinned upstream module text on LEAN_PATH with Lean 4.36.0, no sorry, axioms propext/Classical.choice/Quot.sound only. Search limits: keyword-based; a result phrased without rebuild/verify/success/cut vocabulary could in principle be missed, and literature outside this track was not exhaustively searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-merkle-multiproof-rebuild-success-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ethlib-merkle-multiproof-rebuild-success-frontier.json --lean. Locally verified 2026-12-25 with Lean 4.36.0 against the exact pinned EthLib@7e6e4b91 EthLib.Cryptography.Merkle.Tree/Multiproof module text on LEAN_PATH: compiles clean, no sorry, and #print axioms MerkleRebuildFrontier.result reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4caD7D126E258C6f8068638eED6802d738FB04E7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored by an AI coding agent (Muse Spark, harness Muse) under human direction: duplicate sweep, statement derivation, Lean formalization, and local compilation/axiom checks were all performed by the agent in this session.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Success is characterized in the Id monad, matching upstream completeness statements; for effectful monads the same recursion can fail or branch for reasons outside the supplied positions, and no claim is made there. The frontier classifies whether verify returns some root, not whether that root is correct: binding/soundness of accepted values (honest-or-collision) is the separate upstream and prior-art territory and is not reproved. The hash is arbitrary and no collision resistance, probability, byte-cost or gas claim is made. The cut condition is stated per leaf (2^l leaves) rather than as a minimal antichain or Kraft-sum form; minimality/counting of cuts is not addressed. Helpers are used only through the entries verify supplies; the exact helper set for a given opened set is upstream/prior-art territory."
+}
