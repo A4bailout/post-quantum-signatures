@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact signature slot capacity for releasing out-of-order XMSS worker rows to the ordered EthLib prover",
+  "claim": "RowGate.result proves that draining the longest available initial sequence of indexed rows after every arrival is causal, monotone and complete. The executable checkSlots returns true exactly when some legal release schedule keeps the total number of waiting signatures within the given budget after every release. The final output recovers the exact input array of rows and proves aggregate acceptance under the native ProveCompleteOn premise and valid nested key checks.",
+  "novelty": "The bound concerns intermediate resident signatures for a fixed worker completion order, rather than the total size of the final matrix. A longest-prefix theorem gives simultaneous dominance at all cuts over every legal output policy. The proof handles unequal row sizes, empty rows that still gate later output, and identical rows at distinct positions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Requires a matching row of valid signatures in key order for each statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4097",
+      "relationship": "My previous proof assembles an unordered multiset of individual replies. This starts with completed indexed rows and solves minimum waiting storage at every cut."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+      "relationship": "My flat decoder consumes bytes already in order. This studies the release schedule before the rows are ordered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4726",
+      "relationship": "My dictionary compresses repeated signatures for reuse. Here every pending occurrence occupies a slot."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+      "relationship": "Composes the native prover and merger. Does not schedule worker results."
+    }
+  ],
+  "research_direction": "Implementation correctness of ordered XMSS prover inputs and waiting signature storage",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Requires a matching row of valid signatures in key order for each statement.",
+        "title": "EthLib XMSSProver.ProveCompleteOn",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4097",
+        "relationship": "My previous proof assembles an unordered multiset of individual replies. This starts with completed indexed rows and solves minimum waiting storage at every cut.",
+        "title": "Assembling unordered XMSS replies into native prover rows with exact multiplicity and full signature conservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4726",
+        "relationship": "My dictionary compresses repeated signatures for reuse. Here every pending occurrence occupies a slot.",
+        "title": "Minimum reusable XMSS reply dictionary preserving every ordered prover witness and native aggregate acceptance",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+        "relationship": "Composes the native prover and merger. Does not schedule worker results.",
+        "title": "EthLib leanXMSS aggregator composition: batch prove-then-merge, regrouping invariance, soundness transfer, joint prover frontier",
+        "authors": [
+          "Jodians"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native ordered witness requirement with published assembly, compression and prover composition results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/row-gate.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/row-gate.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa developed the indexed release algorithm, prefix maximality proof, exact weighted capacity decision and native prover application, and checked a separate scheduling model."
+  },
+  "limitations": "Assumes a permutation of correctly indexed completed rows. Counts waiting signature slots after immediate release, excluding metadata, scratch, downstream storage and in-flight arrivals. The executable checker rescans prefixes and is a reference capacity test. No runtime or total heap bound. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
