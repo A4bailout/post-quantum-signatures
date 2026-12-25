@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Select whole verified XMSS aggregates for an exact ordered request at minimum input byte cost",
+  "claim": "Catalogue.result proves that a prefix search on an arbitrary finite catalogue succeeds exactly when an ordered list of verified nonempty-statement parts from the catalogue concatenates to the target array. Each successful selection is legal and minimizes the sum of input proof byte lengths over every legal selection. Under the pinned XMSSProver.MergeSoundOn assumption the direct native merge of that selection verifies for the original target.",
+  "novelty": "The planner chooses the input proofs themselves, including overlapping alternatives, duplicate entries and repeated use. The successful prefix is not fixed greedily. Each admissible whole part advances the request cursor by its statement count. This bounds the search by the target length even with reuse. An independent declarative relation over unbounded lists specifies feasibility and optimality. The proof transports exact ordered concatenation through Array.flatMap to the native merge obligation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Defines verification of concatenated statements under a merge of component proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+      "relationship": "My prior compiler takes a fixed binary merge tree and minimizes stack space. This selects the leaves for one native array merge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3161",
+      "relationship": "Bounds resulting proof sizes across merge trees. Here input bytes are minimized before merging."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/107",
+      "relationship": "Aggregate set cover. This requires exact ordered sequence equality with repetitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2567",
+      "relationship": "Claim-set part boundaries. This planner requires local acceptance and takes only whole proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3925",
+      "relationship": "My packet placement theorem assigns transport pieces. This planner selects reusable complete proofs."
+    }
+  ],
+  "research_direction": "Implementation correctness of input selection for EthLib XMSS proof merging",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Defines verification of concatenated statements under a merge of component proofs.",
+        "title": "EthLib XMSSProver.MergeSoundOn",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+        "relationship": "My prior compiler takes a fixed binary merge tree and minimizes stack space. This selects the leaves for one native array merge.",
+        "title": "Byte-optimal stack compilation for ordered EthLib XMSS proof merges with exact output preservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3161",
+        "relationship": "Bounds resulting proof sizes across merge trees. Here input bytes are minimized before merging.",
+        "title": "Exact leanXMSS aggregate merge size frontier: leaves-1 merges, final size at most leaf sum + c(leaves-1), equality iff every merge saturates (formal)",
+        "authors": [
+          "linzhi101"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/107",
+        "relationship": "Aggregate set cover. This requires exact ordered sequence equality with repetitions.",
+        "title": "EIP-8288 builder aggregate cover: sharp 1-(1-1/m)^m greedy bound, tightness for every m, exact on laminar hierarchies",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native merge premise against fixed-tree compilation, size bounds and aggregate set coverage."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whole-plan.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/whole-plan.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa wrote the prefix selector, proved exact feasibility, minimum total input bytes and native acceptance, and tested against exhaustive plans."
+  },
+  "limitations": "The objective counts input proof bytes with multiplicity. There is no final proof size, latency or speed claim. Search can be exponential. The catalogue is reusable and only whole parts containing at least one statement may be chosen. The empty target takes no parts. Acceptance uses MergeSoundOn including its empty-array case. No signature soundness is inferred. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
