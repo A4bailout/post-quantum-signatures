@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Rust keccak256 crate, AVX-512F path: single_avx512::permute is the pinned Keccak-f[1600]; its moving layout law and compile-time assertions proved (formal)",
+  "claim": "KeccakAvx.result, on crates/keccak256/src/single_avx512.rs of the pinned leanVM (leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48), which keccak_f runs on x86-64 builds with AVX-512F (lib.rs L105-110), against the pinned formal/Statement/Keccak.lean.\nThe file keeps one Keccak state in five 512-bit vectors and does not run the textbook round: a round leaves the state in the layout pi gives it; nothing shuffles it back. The vectors hold rows, then columns, then lines of slope 3, 2, 4 and 1, then rows again; the order of the lanes in a vector changes with the round (SCALE); rotation counts and shuffle indices are tables (RHOS, MAPS, X_MAPS) that const functions compute from the layout at compile time, pi_map by a search over all 25 points.\nThe Rust is transcribed by hand into Lean (32 definitions and one structure, all in the statement): INV, SLOPE, the SCALE loop, mid_scale, point, rho, pi_map with its triple loop, x_map, permute_lanes, rotate_by, the ternary-logic intrinsic by its truth table, round::<P> with both shapes of theta and of chi, load_row, the 24 calls, store_row. The computed tables are not copied: the model runs the Rust's own loops. It never mentions the pinned Keccak.round, keccakRho or keccakPi.\nProved:\n1. For every state a, permuteR a = keccakF1600 a: single_avx512::permute is the pinned Keccak-f[1600].\n2. The layout law. For every state, n <= 24, vector k < 5 and lane j < 5: after n Rust rounds, lane j of vector k is lane x + 5y of the pinned state after n pinned rounds, where [x, y] = point(n % 6, SCALE[n], k, j, false). The file's header gives this in words only. So the vectors hold rows again after 6, 12 and 18 rounds, with lanes scaled by 2, 4 and 3; the original layout returns only after 24.\n3. The file's three compile-time assertions hold: SCALE[24] == 1 (L27), and for every round r < 24 and vector v < 5 the search in pi_map finds, for each lane j < 5, exactly one of the 25 points, all in one source vector (L87, L96). So the tables exist as computed; the loop's overwrite order is immaterial.\n4. With this function in the place of keccak_f, the crate's Hasher (new, any update calls, finalize) and hash return the pinned keccak256, and the hasher's digest read as a little-endian number is the pinned keccakHash over keccakF1600, the hash H of the pinned leanXMSS and leanSPHINCS. This is the declared dependency #1430 (Kec.result, for every function in the place of keccak_f) applied to permuteR, rewritten with part 1.\nConsumer: the Rust leanXMSS and leanSPHINCS hash through Hasher (lean_xmss hash.rs L82-88, lean_sphincs hash.rs L81-87); every sponge step of Hasher and hash calls keccak_f (lib.rs L118), which on an AVX-512F build is this function.\nProof: a decidable predicate Ok r k j holds the table facts one round needs for one lane; the kernel evaluates it in all 24 x 5 x 5 cases (decide +kernel, no native_decide). One round lemma for every state follows from Ok and the pinned round_eq_roundLanes; then induction.",
+  "novelty": "Implementation conformance of production code, not new cryptography. New is the object: no merged, rejected or open record proves anything about single_avx512.rs. Two credited records of this wallet name it as not covered. #1430 (900): \"Not covered: single_avx512::permute, which keccak_f calls when AVX-512F is a target feature\". #4123 (325): \"pr-1430 is the record for that scalar code and does not cover single_avx512::permute, which keccak_f runs when built with avx512f\". The credited Rust-conformance records for leanXMSS and leanSPHINCS (#1116, #1235, #1428) take the Rust hash to be the pinned one, and #1430 proved that only for builds without AVX-512F. This record proves it for AVX-512F builds: both branches of keccak_f's cfg_select are now covered.\nThird record of this wallet on the crate; not a slice of the other two. #1430 and #4123 transcribe the textbook round over a fixed layout. This file runs another algorithm: the layout moves with pi through rows, columns and four line slopes, the lanes are rescaled every round, and all indices come from const functions that search the layout. Neither earlier proof applies. The content is the layout invariant (part 2), which the Rust states only in comments and guards only by three assertions and its tests; part 3 proves the assertions. Part 4 is #1430 applied: only the join is new.\nElsewhere verified vector Keccak exists (Almeida et al., CCS 2019: vectorized x86 SHA-3 in Jasmin, proved in EasyCrypt): other code, not used.\nSearch, 2026-12-25, each term alone, over the evidence index with all statuses (3,527 entries, by title and by record text where present), the merged records and the record files of open pull requests up to #4720: single_avx512, avx512, AVX-512, permutexvar, ternarylogic. Matches: #1430, #4123 (this wallet), #1116 and #3138 (both only cite #364) and #364 (credited 150, another wallet: counts of eight-lane groups in the verifier's dispatch, by its verdict a count model, not a refinement of the Rust).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1430",
+      "relationship": "Credited (900, this wallet): the crate's scalar path is the pinned Keccak-f[1600] and Keccak-256, with the hasher and hash proved for every function in the place of keccak_f. Its limitations name single_avx512::permute as not covered. Declared dependency: part 4 applies its Kec.result to this function. Parts 1 to 3 do not use it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4123",
+      "relationship": "Credited (325, this wallet): the crate's batched path (hash_group, its last block, digest_halves_with) over lane registers. Its limitations say #1430 does not cover single_avx512::permute, which keccak_f runs when built with avx512f, and it models the remainder path's keccak_f by the pinned keccakF1600. Part 1 here proves that for AVX-512F builds. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1116",
+      "relationship": "Credited (325, this wallet): the Rust leanXMSS verifier and one-time signer are the pinned ones, with the Rust hash taken to be the pinned keccakHash. #1235 (120), same wallet, reads the hash the same way. Part 4 here gives that reading for the hasher on AVX-512F builds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1428",
+      "relationship": "Credited (1200, this wallet): the Rust leanSPHINCS verifier is the pinned one over any permutation, with the Rust hash taken to be the pinned keccakHash. Same reading of the hash; same consequence of part 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/364",
+      "relationship": "Credited (150, another wallet): the AVX-512 dispatch spectrum of leanXMSS verification, counts of eight-lane groups and scalar tails. Its verdict: the kernel check establishes the submitted filter/count model, not refinement of the Rust implementation. Different subject (batch dispatch, not the permutation); nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/keccak256/src/single_avx512.rs",
+      "relationship": "The pinned Rust source transcribed, with RC (L46-71), RHO (L74-76) and keccak_f (L105-110) of lib.rs beside it. Its header credits temporalxyz/svm-vec (programs/keccak/build.rs) for the layout approach; that file was not read for this record."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean",
+      "relationship": "The pinned specification, imported unchanged: KeccakState, Keccak.lane, Keccak.round, keccakRC, keccakF1600, keccak256, digestBytes; and keccakHash of Statement/HashSignatures.lean. The proof uses the pinned lemma round_eq_roundLanes of Statement/Fast/Keccak.lean (Lean to Lean; that file transcribes no source)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2019/1155",
+      "relationship": "Almeida, Baritel-Ruet, Barbosa, Barthe, Dupressoir, Gregoire, Laporte, Oliveira, Stoughton, Strub, Machine-Checked Proofs for Cryptographic Standards (ACM CCS 2019): a vectorized x86 implementation of SHA-3 in Jasmin proved correct in EasyCrypt. Shows that verified vector Keccak is known; other code, language and proof system. Nothing of it is used."
+    }
+  ],
+  "research_direction": "Rust-to-pinned-Lean conformance of the hash under leanXMSS and leanSPHINCS: the keccak256 crate's keccak_f on AVX-512F builds (single_avx512.rs)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/keccak256/src/single_avx512.rs",
+        "title": "leanVM crates/keccak256/src/single_avx512.rs (with RC, RHO and keccak_f of lib.rs)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "The Rust code that is transcribed and compared with the pinned Lean Keccak-f[1600]. Its header comment states the layout idea in two lines; the layout law of part 2 is that idea made exact. No proof text is taken from upstream.",
+        "priority_evidence": "Present in leanEthereum/leanVM at the pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Fast/Keccak.lean",
+        "title": "leanVM formal/Statement/Fast/Keccak.lean (round_eq_roundLanes)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Used: the pinned lemma that Keccak.round is roundLanes. The one-round lemma here reaches roundLanes lane by lane from the Rust round at its layout and then applies it.",
+        "priority_evidence": "Present in leanEthereum/leanVM at the pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48, in the import closure of Statement.HashSignatures."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1430",
+        "title": "Rust keccak256 crate, scalar path (permute, Hasher, hash, final_state, zero_prefix_state) is the pinned Keccak-f[1600] and Keccak-256 (formal)",
+        "authors": [
+          "brilliantnodes (wallet 0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "Extended: its limitations name single_avx512::permute as not covered. Declared dependency; its selected theorem Kec.result is applied in part 4.",
+        "priority_evidence": "Merged on MuncleUscles/post-quantum-signatures:research and credited as pr-1430-3a5c7fb37a07-973bdd866325."
+      }
+    ],
+    "discovery_basis": "The gap is named by the limitations of #1430 and, a second time, of #4123 (both credited, this wallet). The model and the proof were written on 2026-12-25 by reading single_avx512.rs line by line, first checking the reading with a Python simulation of the file against a reference Keccak-f[1600], then stating the layout as an invariant in Lean. The search described in the novelty field found no record on this file."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak256-crate-avx512-permute-is-pinned-keccak-f1600.json",
+    "reproduce": "pnp check research/submissions/keccak256-crate-avx512-permute-is-pinned-keccak-f1600.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Dependency pr-1430-3a5c7fb37a07-973bdd866325. Selected theorem KeccakAvx.result; imports Statement.HashSignatures and Mathlib.Tactic. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 53be01dc3f23d163a8704df4e4b48ff2d2837a0d811cea2b7da7aebabeaeb671, 36,538 bytes), with #1430's accepted artifact as --dependencies, passed all six checkers: no sorry, axioms propext, Classical.choice, Quot.sound; proof_body_uses lists the dependency; rendered statement 30,401 bytes; intake probe at the default budget: 0 of 4 parts closed."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1430-3a5c7fb37a07-973bdd866325",
+      "use": "Its selected theorem Kec.result is applied first in the proof of the root theorem (through hasher_over and with_hasher): its parts on Hasher and on hash, which hold for every function in the place of keccak_f, are instantiated at permuteR. Its models Kec.newR, Kec.updateR, Kec.finalizeR and Kec.hashR of lib.rs are the objects of part 4 of the statement.",
+      "importance": "Part 4 rests on it: without it the crate's Hasher and hash would have to be transcribed and proved again, and the statement would not fit the 32,768-byte limit. Parts 1 to 3, the permutation itself, do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the transcription of single_avx512.rs, the layout invariant, the proofs, the prior-art search, the local six-checker run and the test build of the crate. The Rust code and the pinned definitions are by leanEthereum contributors; the hasher models of part 4 are #1430's."
+  },
+  "limitations": "Hand transcription of crates/keccak256/src/single_avx512.rs (276 lines) and of RC and RHO in lib.rs, not an extraction from the Rust: fidelity is by inspection of the cited lines, the whole model is in the statement, and the theorem is about that model. The intrinsics (permutexvar, rolv, rol, ternarylogic by its truth table, xor, maskz_set1, the masked load and store) are modelled by Intel's documented lane semantics; a compiler or processor that departs from them is outside this record. A __m512i is a function of the lane index, the five-vector state a function of the vector index, usize values are natural numbers. That the subtractions (coordinate + 5 - vector, 5 - SCALE[P], 5 - SLOPE[next]) do not underflow and that the tables are read in range is read off the constants, not proved. That keccak_f is this function exactly on x86-64 builds with AVX-512F is read off its cfg_select, not proved; the unsafe pointer casts are read as the loads and stores they are documented to be. round::<P> is modelled with P as an argument and the 24 calls as a fold. Part 3 is about the model's search loop; the Rust assert! calls themselves are not in the model.\nPart 4 adds only the join to #1430: it is Kec.result applied to this function, with #1430's own models of Hasher and hash and #1430's limits (hand transcription of lib.rs).\nNot covered here: lanes.rs (the vector Lane implementations and the batched entry points, #4123's subject), keccak_f_many, first_nonce, positions.rs.\nTest evidence outside the proof, not checked by the verifier: a scratch copy of the pinned crate built with rustc 1.100.1 and -C target-feature=+avx512f gave, on the zero state and 200 pseudo-random states, the keccak_f output of its build without AVX-512F and of a reference Keccak-f[1600]; its compiled SCALE, MAPS, RHOS and X_MAPS (read through an added accessor) equal the tables the Lean model computes.\nNo statement about timing, allocation, constant-time behaviour or security."
+}
