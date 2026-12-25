@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Implement the EthLib XMSS atomic signer counter with two split-word banks and prove exact trace equivalence",
+  "claim": "Banks.result proves an equivalence for every starting device, ordered release log and full final EthLib signer state. A native XmssSignerRun exists exactly when some finite device program produces that log and final projected record and memory. The executable device stages individual UInt32 writes in an inactive bank, conditionally flips one selector, and implements checked draws, crashes and restarts.",
+  "novelty": "The concrete device has no atomic UInt64 write. Every intermediate word update, failed draw and declined commit projects to an admissible native step. Conversely each abstract persist is realized with two word writes and one flip even across the low-word carry. The simulation starts with arbitrary inactive contents, handles interleaved crashes and preserves final volatile memory as well as the durable counter and every ordered release.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+      "relationship": "Defines the atomic signer persistence and release specification implemented here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4397",
+      "relationship": "Compares two abstract signers allowing different final memory. This realizes the full abstract state with physical word writes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1073",
+      "relationship": "Studies torn-word ambiguity. Here a separate selector isolates staged writes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4008",
+      "relationship": "My durable receipt cache assumes atomic records and handles request replay. This implements the record transition itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4582",
+      "relationship": "Optimizes reservation sizes and crash waste assuming persists. This proves split-word implementation correctness."
+    }
+  ],
+  "research_direction": "Implementation correctness of durable counter storage across XMSS signer crashes",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "relationship": "Defines the atomic signer persistence and release specification implemented here.",
+        "title": "EthLib XmssSignerStep and XmssSignerRun",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4397",
+        "relationship": "Compares two abstract signers allowing different final memory. This realizes the full abstract state with physical word writes.",
+        "title": "Exact XMSS signer replacement for ordered releases and final durable records",
+        "authors": [
+          "tumhi4"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1073",
+        "relationship": "Studies torn-word ambiguity. Here a separate selector isolates staged writes.",
+        "title": "XMSS counter torn-write ambiguity is exactly 2^hamming: Gray frontier, whole-space worst case, total budget",
+        "authors": [
+          "gqzy1"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4008",
+        "relationship": "My durable receipt cache assumes atomic records and handles request replay. This implements the record transition itself.",
+        "title": "Durable XMSS receipts refine EthLib signer runs and replay committed replies across arbitrary intervening requests",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the atomic persistence assumption with signer replacement, torn-write, receipt and reservation work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bank-device.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bank-device.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the two-bank transition function and proved word reconstruction, step simulation, persist realization and exact finite trace equivalence."
+  },
+  "limitations": "One serialized device. Completed writes are durable and ordered before publication. The selector changes atomically, only the inactive bank can be written, and crashes discard RAM. A commit can publish a mixed pair if it is forward. Exactness is for the EthLib monotone record semantics, not a guarantee that every published value was an intended reservation. No liveness, physical persistence barrier implementation or signature security claim. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
