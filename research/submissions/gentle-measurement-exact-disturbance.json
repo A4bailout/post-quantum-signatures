@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact gentle-measurement disturbance ‖ρ − PρP‖₁ ≤ √(e(4−3e)), attained at every e: Regula–Lami–Datta's tight bound formalized over QuantumFoundations (formal)",
+  "claim": "SELECTED THEOREM GentleExact.result (Lean 4.36.0, imports [QuantumFoundations.GentleMeasurement, Mathlib.Tactic], no dependencies), in the setting of pinned QuantumFoundations' gentle_measurement (GentleMeasurement.lean, Projector, traceNormH). (A) For every finite dimension, every projector P and every density matrix ρ, with e = 1 − Re tr(Pρ) the exact failure probability: traceNormH (ρ − PρP) ≤ √(e(4 − 3e)). (B) For every e in [0, 1] some finite-dimensional system attains (A): the pure qubit ψ = (√(1−e), √e) with P = diag(1, 0) (d = Fin 2) has Re tr(Pρ) = 1 − e and traceNormH (ρ − PρP) = √(e(4 − 3e)). So (A) is the exact supremum at each failure probability, over mixed states in every dimension. This is the projective case of the tight unnormalized bound of Regula, Lami and Datta (arXiv:2501.12447, Lemma 6), formalized here against the pinned QuantumFoundations declarations. Corollary GentleExact.under_hypothesis (proved in the bundle, not part of the root statement): under upstream's hypothesis Re tr(Pρ) ≥ 1 − ε with ε ≥ 0, let m = min(ε, 2/3). Then traceNormH (ρ − PρP) ≤ √(m(4 − 3m)), with equality for a qubit that satisfies the hypothesis. The worst-case disturbance is therefore √(ε(4 − 3ε)) for ε ≤ 2/3 and the constant 2/√3 ≈ 1.155 for ε ≥ 2/3. Upstream's bound is 2√ε. It is strictly larger for every ε > 0 (to leading order the exact value is 2√ε − (3/4)ε^{3/2}), and it exceeds 1.63 on the plateau. Supporting lemmas: bound (part A), attain (part B), under_hypothesis, and traceNormH_fin_two (a Hermitian 2×2 matrix with det ≤ 0 has trace norm √(tr² − 4 det)). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The value is not new mathematics: Regula, Lami and Datta (arXiv:2501.12447, 2025, Lemma 6) prove ½‖ρ − √Mρ√M‖₁ ≤ √(ε(1 − 3ε/4)) for ε ≤ 2/3 and 1/√3 beyond, tight for every ε, for any effect 0 ≤ M ≤ 1; for M = P this is exactly √(e(4−3e)) and the 2/√3 plateau. What this record adds is the first machine-checked proof, stated with upstream's own Projector, traceNormH and hypothesis, showing that the pinned gentle_measurement bound 2√ε is never tight and what replaces it. The Lean proof uses one weighted Cauchy-Schwarz in place of upstream's two: with the trace-norm involution S, Re tr(S(ρ − PρP)) = Re tr((1+P) ρ (SQ)ᴴ) (Q = 1 − P), and a single trace_product_cs_bound with A = 1 + P, B = SQ gives ‖ρ − PρP‖₁² ≤ (1 + 3p)(1 − p) = e(4 − 3e) for mixed states directly. An explicit qubit family gives equality at every e, and the corollary gives the exact worst case under upstream's ε-hypothesis. Duplicate search on 2026-12-25 over all PR states, titles and bodies ('gentle', 'GentleMeasurement', 'PρP', 'disturbance', '2/√3'): closed #2982 proves only e ≤ ‖ρ − PρP‖₁ ≤ 2√e with endpoints, not the supremum. Open #4724 treats the normalized state PρP/p, a different object, with bound √ε + ε/2. No record formalizes the √(e(4−3e)) value or the 2/√3 plateau.",
+  "limitations": "(1) No consumer: no theorem in the pinned VCVio, EthLib, leanVM, lean-xmss-security or statement libraries calls gentle_measurement. The sharper constant therefore improves no downstream signature or QROM bound by itself. (2) Known result, formalized: the bound and its tightness are Regula–Lami–Datta's Lemma 6 (arXiv:2501.12447). Only its projective case is formalized (upstream's Projector, unnormalized PρP); their general-effect case 0 ≤ M ≤ 1 with √M ρ √M, and the normalized state PρP/p, are not treated. (3) The attaining states are pure qubit states. Which states attain the bound in higher dimensions, or for mixed states, is not classified. (4) The trace-distance form ½‖ρ − PρP‖₁ ≤ ½√(e(4−3e)) follows at once but is not stated separately. (5) The comparison with 2√ε (strict inequality, leading-order expansion) is elementary arithmetic stated in this text and is not a formal conjunct.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+      "relationship": "Pinned upstream gentle_measurement (‖ρ − PρP‖₁ ≤ 2√ε) and gentle_measurement_traceDist. Their bound is shown here to be never tight and is replaced by the exact value. The record reuses upstream's trace_product_cs_bound, gentle_decomposition, trace_PρP_eq and trace_QρQ_eq, and TraceNorm.lean's exists_selfAdjoint_involution_trace_eq_traceNormH."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4260",
+      "relationship": "Credited (inescz-cyber): hard Fuchs-van de Graaf direction for a pure target in the same library, with an explicit qubit sharpness witness through trace_product_cs_bound. Followed here as a template for shape, statement style and witness. The quantity (disturbance ρ − PρP, not fidelity) and the inequality differ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2982",
+      "relationship": "Closed, uncredited (inescz-cyber): proves e ≤ ‖ρ − PρP‖₁ ≤ 2√e, with vanishing exactly when acceptance is sure. It does not determine the supremum. This record gives the exact value √(e(4−3e)) and its attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4724",
+      "relationship": "Open (dwiky22): the normalized conditioned state PρP/p, with 1 − p ≤ D(ρ, PρP/p) ≤ √ε + ε/2. That is a different state from the unnormalized PρP that upstream and this record bound. The two results are complementary."
+    },
+    {
+      "reference": "A. Winter, Coding theorem and strong converse for quantum channels, IEEE Trans. Inf. Theory 45 (1999); M. M. Wilde, Quantum Information Theory, 2nd ed., Lemma 9.4.1",
+      "relationship": "Classical sources of the gentle measurement lemma in the 2√ε form that upstream formalizes. The tight constant is due to Regula–Lami–Datta (next entry)."
+    },
+    {
+      "reference": "B. Regula, L. Lami, N. Datta, Tight relations and equivalences between smooth relative entropies, arXiv:2501.12447 (2025), Lemma 6 / Appendix C",
+      "relationship": "Source of the mathematics: their gentler measurement lemma gives ½‖ρ − √Mρ√M‖₁ ≤ √(ε(1 − 3ε/4)) (ε ≤ 2/3), 1/√3 beyond, tight for every ε, for general effects. This record is a formalization of its projective case against the pinned QuantumFoundations declarations, with its own single Cauchy-Schwarz proof and qubit witness."
+    }
+  ],
+  "research_direction": "Exact constants of QuantumFoundations disturbance bounds used for signature QROM arguments",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+        "title": "QuantumFoundations GentleMeasurement.lean: gentle measurement lemma for projectors",
+        "authors": [
+          "Bas Spitters"
+        ],
+        "relationship": "Upstream bound whose exact value (known from Regula–Lami–Datta, arXiv:2501.12447, Lemma 6) is formalized here, and source of every declaration in the statement.",
+        "priority_evidence": "QuantumFoundations commit 5ecbeec2 (pinned in Policy v7). Upstream main after the pin changes GentleMeasurement.lean only in DecidableEq plumbing (b7537fa8)."
+      }
+    ],
+    "discovery_basis": "Scout of loose constants in the pinned libraries. The value was checked numerically before building: 200,000 random states (d = 2..4, all ranks, random projectors) never exceeded √(e(4−3e)) (maximum excess 8e-14), and the qubit family attained it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gentle-measurement-exact-disturbance.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1) on research/artifacts/gentle-measurement-exact-disturbance.json, root GentleExact.result, imports [QuantumFoundations.GentleMeasurement, Mathlib.Tactic], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
