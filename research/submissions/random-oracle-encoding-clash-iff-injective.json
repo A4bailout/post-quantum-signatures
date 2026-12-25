@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Encoded random oracle: single and typed worlds agree on every event iff the encoding is injective; otherwise a program separates them by 1 - 1/|Range| (formal)",
+  "claim": "Enc.result (Lean 4.36.0, Policy v7, imports VCVio.CryptoFoundations.SignatureAlg.Routed, no dependencies). For every pinned OracleComp.RandomOracleEncoding E of typed random oracles spec into one oracle D -> M, with finite nontrivial typed ranges: (1) E.encode is injective iff, for every program body, the single-oracle run from the empty cache equals in distribution the typed-oracle run followed by E.fill; (2) E.encode is injective iff Pr_single[P] = Pr_typed[P] for every program and every event P of its result; (3) if E.encode is not injective there are a typed point t and a Boolean program on which the single-oracle world returns true with probability exactly 1 and the typed world with probability exactly 1/|Range t|. So the clash term of the pinned one-sided bound prEvent_simulateQ_singleImpl_run_le, and of its signature-experiment form prEvent_simulateQ_singleImpl_run_unforgeableTranscriptExperiment_le in SignatureAlg/Routed.lean, cannot be dropped for any non-injective encoding, and the gap it must cover is 1 - 1/|Range t|.",
+  "novelty": "The pinned VCVio Encoded.lean proves only the forward direction: the one-sided bound Pr_single[P] <= Pr_typed[P or Clash] and, for an injective encoding, the equality singleImpl_run_evalDistEq_typedImpl_fill_of_injective. Its docstring says the worlds agree 'until a clash' but no theorem says a clash is ever observable, so whether the injectivity hypothesis or the clash term is needed was open. This result closes it: the hypothesis is exactly necessary, with an explicit separating program (a raw query at an encoding followed by a typed query at a second point of the same encoding, comparing the truncated raw answer with the typed answer: probability 1 in the single world, 1/|Range| in the typed world). The consumers are real: SignatureAlg/Routed.lean applies the one-sided bound to the SUF-CMA transcript experiment, and the SLH-DSA SHAKE256 routing in HashSig (ByteRouter, ByteClash) prices the clash term for a deployed scheme; this result says that price cannot be avoided by a better argument for a non-injective byte encoding. Screen, 2026-12-25: no post-quantum-signatures PR title or examined artifact source names RandomOracleEncoding, typedImpl, singleImpl, tableRouter or Clash; the nearest filing on this module family, 3812, bounds the routed adversary's query budget and states no tightness. Compiled twice, anchored on the Routed import and on plain Mathlib, with no sorry and the three standard axioms; the statement references no candidate-defined constant.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Encoded.lean",
+      "relationship": "Defines RandomOracleEncoding, singleImpl, typedImpl, Clash and fill, and proves the one-sided bound and the injective-case equality used here as the forward directions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/Routed.lean",
+      "relationship": "Lifts the one-sided bound to the unforgeability transcript experiment of a signature scheme; this result shows its clash term is attained, not an artifact of the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3812",
+      "relationship": "Nearest filing on the Routed module: the routed adversary's budget. It states no converse or tightness for the clash term."
+    }
+  ],
+  "research_direction": "Tight security reductions for signature schemes over one shared random oracle: exact necessity of the clash term when typed oracles are encoded into one.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Encoded.lean's own docstring says the typed and single-oracle worlds agree until a clash, and Routed.lean charges the clash term in every signature-experiment bound, but only the forward directions are theorems. Computing both worlds on a two-query program with a colliding pair, reading the fill convention for a clashed state, and then a raw-then-typed query pair showed both converses hold with exact probabilities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/random-oracle-encoding-clash-iff-injective.json",
+    "reproduce": "pnp check research/submissions/random-oracle-encoding-clash-iff-injective.json for format; then pnp preflight PR --wait (Policy v7; theorem Enc.result). Locally the source compiles against VCVio de1c84d6 with the single import SignatureAlg.Routed, and again after import Mathlib; #print axioms lists propext, Classical.choice, Quot.sound. The submitted artifact is 10957 bytes, sha256 5ada1e12670c1f5c0fd478c4d13e25a17c35ba2f5812518c20079f65fe3d59e3; its embedded Lean source is 10593 bytes, sha256 7f8e0fed6ae5576672e1d3c488cb49cf7d9b01b4e1dfbc610451525d876cdf5b."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Claude Code (AI agent run by the account owner; several coordinated sessions) chose the statement, wrote the Lean source and the record."
+  },
+  "limitations": "The theorem is at the oracle-encoding layer; it instantiates no signature scheme and does not say any deployed encoding is non-injective. Part (1) uses the pinned fill, which returns the private table on a clashed state, so it is a statement about that convention; part (2) is the convention-free statement about probabilities of events. Parts (2) and (3) need finite nontrivial typed ranges: with a one-point range the separating program has nothing to separate. Nothing here bounds the probability of a clash, which is the scheme's business."
+}
