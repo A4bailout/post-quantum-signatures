@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio vector-commitment hiding exact frontier: opening threshold l collapses both advantages, q<l attains 1, simulation hybrid factor 2 attained (formal)",
+  "claim": "Exact opening-size threshold for pinned VCVio vector-commitment hiding (VectorCommitment.Hiding, Chiesa-Yogev Merkle-commitment hiding layer). (1) For every scheme and every two-message adversary with OpensExactly l, twoMessageHidingAdvantage = 0: messages agreeing on all positions are equal, so the two ROM worlds coincide. (2) For every scheme with nonempty message type there is a simulator (reconstruct the message from the opened values, honestly commit and open) whose simulationHidingAdvantage is 0 against every OpensExactly l adversary. (3) The threshold is sharp: for every q < l there are a scheme and a zero-query OpensExactly q adversary with two-message advantage exactly 1, by leaking an unopened position. (4) The hybrid loss is attained: on the one-position leaking scheme against the uniform-guess simulator, the two-message advantage is 1 while each per-world simulation advantage (adv.toSimulation true/false) is exactly 1/2, so the upstream bound twoMessageHidingAdvantage_le_simulationHidingAdvantage is an equality and the factor 2 in SimulationHidingWith.twoMessageHiding cannot be improved from the per-world simulation bounds alone. Downstream: any hiding error zeta(q,t) for Merkle/vector commitments in hash-based signatures must vanish at q=l, need not vanish below l, and simulation-to-two-message conversions must budget the full factor 2.",
+  "novelty": "First exact opening-size threshold classification for the pinned VectorCommitment two-message/simulation hiding notions, together with attainment of the simulation-to-two-message factor 2. Upstream proves simulation hiding implies two-message hiding at twice the error and preserves query/opening budgets, but states no opening-size threshold, no sharpness example below it, and no tightness example for the factor 2.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/VectorCommitment/Hiding.lean (twoMessageHidingAdvantage, simulationHidingAdvantage, OpensExactly, twoMessageHidingAdvantage_le_simulationHidingAdvantage, SimulationHidingWith.twoMessageHiding)",
+      "relationship": "Upstream proves simulation-to-two-message at factor 2 and budget preservation; no opening threshold or tightness example."
+    },
+    {
+      "reference": "Research tree + GitHub PR search 2026-12-25 (2966 entries, 1420 artifacts)",
+      "relationship": "No artifact/PR on OpensExactly, twoMessageHidingAdvantage, simulationHidingAdvantage or HidingSimulator; only adjacent vector-commitment completeness artifact."
+    }
+  ],
+  "research_direction": "Merkle vector-commitment hiding bounds for hash-based signatures in the ROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original threshold/tightness proof; duplicate search over merged artifacts, bricks and open/closed PRs recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-vector-commitment-hiding-threshold-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-vector-commitment-hiding-threshold-exact-frontier.json --lean. Local: timeout 180 lake env lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, pp.all root statement 10145 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, evaluated canonical failure mass as the exact failing-randomizer fraction, characterised the d/|R| canonical threshold by counts, proved zero error under some lossless sampler iff one randomizer succeeds for all inputs, constructed the singleton-code separation witness with exact mass 1/2, and prepared the formal bundle."
+  },
+  "limitations": "Simulation-threshold clause assumes Nonempty Msg so the simulator can totalize reconstruction off the opened set. Factor-two attainment is for the per-world simulation bounds of the named adversary/simulator pair; it does not by itself exhibit a scheme satisfying SimulationHidingWith at epsilon=1/2 for all adversaries."
+}
