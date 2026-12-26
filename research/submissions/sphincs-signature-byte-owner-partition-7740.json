@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact SPHINCS signature byte-owner partition: every byte of 7740 has one owner (formal)",
+  "claim": "SigLayout0607.result: generic interval partition for arbitrary block sizes (exists-unique owner), pinned layer counts 1156/1188 with top iff 1188, offsets 0/1156/2312, FORS byte iff unique of 24 trees and 16-byte block iff unique of 11, layer byte iff unique layer, and signatureByteCount=7740 with every byte exactly one owner class: randomizer, FORS tree, or layer.",
+  "novelty": "First object-mechanism pair: pinned signatureByteCount/forsOpeningByteCount/layerSignatureOffset byte-owner partition. Nearest read inside files 2026-12-26: merged #3068 layer-signature internal codec bijection, closed #782 whole-signature codec roundtrip, closed #2380 layer-height reallocation 7740 floor; none states the generic sizes exists-unique interval partition instantiated to randomizer/FORS-tree/layer owner classes with offsets 0/1156/2312. Duplicate search same hour after measurement, incomplete=false paged: three phrasings on signatureByteCount 7740 layout offset, forsOpeningByteCount layerSignatureOffset partition, byte owner partition, all total 0. Classical interval partition priced novelty 1 harsh. Dependencies empty.",
+  "prior_art": [],
+  "research_direction": "Exact byte-owner partition of the pinned 7740-byte leanSPHINCS signature layout.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "post-quantum-signatures track repository",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Track repository; nearest rivals #3068 merged, #782 and #2380 closed, none states this partition.",
+        "priority_evidence": "Searched 2026-12-26 same hour before filing, three phrasings total 0, incomplete=false."
+      }
+    ],
+    "discovery_basis": "Built and measured locally before duplicate search: compile exit 0 unwrapped and checker-wrapped against local Statement stub with pinned definitions, canonical rendered 8870, evidence model about 23270, triviality predicted 0/6, axioms propext/Classical.choice/Quot.sound. Mechanism: generic prefix-sum interval partition by induction, instantiated at FORS 24x176, node 11x16, layers 1156/1156/1188."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-signature-byte-owner-partition-7740.json",
+    "reproduce": "pnp check research/submissions/sphincs-signature-byte-owner-partition-7740.json --lean (no dependencies; SigLayout0607.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Pinned layout constants only; classical interval partition, no security, codec roundtrip, or gas claim. Novelty priced harshly at 1."
+}
