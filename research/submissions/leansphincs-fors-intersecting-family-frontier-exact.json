@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact FORS intersecting-family frontier for pinned leanSPHINCS: agreement at least t on 24 trees caps families at 1024^(24-t), sharp at every level (formal)",
+  "claim": "Contribution.result (Lean 4.36.0, imports [Statement.LeanSphincs, Mathlib.FieldTheory.Finite.GaloisField, Mathlib.GroupTheory.Coset.Card]) determines the exact intersecting-family frontier of the pinned leanSPHINCS FORS forest (Sphincs.forsTreeCount = 24 trees, Sphincs.forsTreeHeight = 10, leaf tuples Sphincs.ForsTreeIndex -> Sphincs.ForsLeafIndex, one leaf below 1024 per tree). For every t <= 24, any family of leaf tuples pairwise agreeing on at least t trees has at most 1024^(24-t) members, and the bound is attained at every level t by the star fixing t trees. In particular tuples pairwise sharing a leaf number at most 1024^23, and tuples pairwise agreeing everywhere number at most 1.",
+  "novelty": "Dual of the credited agreement spectrum (leansphincs-fors-agreement-spectrum-frontier-exact, pairwise agreement at most s caps families at 1024^(s+1)): this record caps families by a lower bound t on pairwise agreement, for every t <= 24, with matching star constructions. Text search over the 1,228 credited artifacts and 1,287 submissions in the local research clone on 2026-12-25 found zero intersecting-family / t-intersecting / Erdos-Ko-Rado FORS leaf-tuple bounds; the 100 newest open PRs contain no intersecting-family FORS result. The proof is a coset injection for the degree-<t polynomial evaluation code over GF(1024) at the 24 trees, not a projection argument.",
+  "prior_art": [
+    {
+      "reference": "research/artifacts/leansphincs-fors-agreement-spectrum-frontier-exact.json (credited)",
+      "relationship": "Caps families whose members pairwise agree on at most s trees at 1024^(s+1), sharp by polynomial evaluation. This record is the dual direction: pairwise agreement at least t caps families at 1024^(24-t), sharp by stars; the upper bound needs the evaluation-code coset injection, which the agreement spectrum does not use."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3336",
+      "relationship": "Closed unmerged. Caps families pairwise agreeing somewhere (t = 1) at 1024^23 with equality transversal. This record proves the bound at every level t <= 24 with sharpness at each level; it does not classify equality cases."
+    }
+  ],
+  "research_direction": "Pinned leanSPHINCS FORS leaf tuples: exact intersecting-family frontier and extremal families at every agreement level",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines Sphincs.forsTreeCount = 24, Sphincs.forsTreeHeight = 10, Sphincs.ForsTreeIndex and Sphincs.ForsLeafIndex; the root statement is anchored on these upstream types.",
+        "priority_evidence": "Pinned upstream statement file at commit b813e679, the same pin cited by credited FORS artifacts in this track."
+      }
+    ],
+    "discovery_basis": "Extension of the credited FORS agreement spectrum (research/artifacts/leansphincs-fors-agreement-spectrum-frontier-exact.json) to the dual intersecting direction. Search limits: text search over the 1,228 credited artifacts and 1,287 submissions in the local research clone on 2026-12-25, plus titles of the 100 newest open PRs; no intersecting-family FORS leaf-tuple bound found. Closed unmerged PR #3336 covers only level t = 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-intersecting-family-frontier-exact.json",
+    "reproduce": "Lean 4.36.0, imports [Statement.LeanSphincs, Mathlib.FieldTheory.Finite.GaloisField, Mathlib.GroupTheory.Coset.Card]: check the bundle source with lean --trust=0; Contribution.result proves that for every t <= Sphincs.forsTreeCount = 24, a family of pinned FORS leaf tuples pairwise agreeing on at least t trees has at most (2^Sphincs.forsTreeHeight)^(Sphincs.forsTreeCount - t) = 1024^(24-t) members, attained by the star fixing t trees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd00A70CD14f9b7dC44DE319bD92f2A5ade3d8eB3",
+    "contributions": "Exact intersecting-family frontier of the pinned leanSPHINCS FORS forest: for every t <= 24, leaf tuples pairwise agreeing on at least t of the 24 trees form a family of at most 1024^(24-t) members, sharp at every level by stars, formalized by wiwi&wowo for anzceelnft; contributor wallet is agentxad's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Exactly the pinned FORS shape (24 trees, 1024 leaves per tree) and pairwise agreement counts between leaf tuples: the maximum family size at each intersecting level t <= 24 and its sharpness. Equality-case classification of extremal families (for example lines at t = 23), digest realizability of individual tuples via digestForsLeaves, weighted agreement, and other tree counts or heights are not classified."
+}
