@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio perfect Merkle authentication-path exact query budget: least budget is the sibling-subtree formula, no discount",
+  "claim": "In pinned VCVio, PerfectMerkleTree.authPathM is the effectful XMSS/FORS authentication-path traversal over a perfect Merkle tree. Price leaf callbacks at exactly L oracle queries each and node-hash callbacks at exactly N each. Then authentication-path generation at height z has total query budget m exactly when (2^z-1)*L + (2^z-z-1)*N <= m. So the sibling-subtree formula is the least budget: generation pays exactly for the sibling subtrees, every one of their 2^z-1 leaves and 2^z-z-1 internal nodes, saving precisely the queried leaf and the z nodes on its own root path against building the whole tree. XMSS/FORS signing-time hash work for authentication paths is thereby priced exactly in leaf and node-hash queries.",
+  "novelty": "Upstream VCVio proves only the upper bounds isTotalQueryBound_merkleRootM and isTotalQueryBound_intrinsicAuthPathM from per-callback budgets; it does not prove them least, does not price authPathM exactly, and has no exact-count traversal invariant. Screening 2026-12-25: credited research submissions (1468 slugs, research head 36237555; no merkleRootM, authPathM, intrinsicAuthPathM, perfect-merkle query-budget or slug hit), the bricks index (4010 bricks; merkleRootM, intrinsicAuthPathM and climbM zero hits), GitHub open (404 titles) plus closed (2500 titles) PRs, and GitHub PR search for merkleRootM and intrinsicAuthPathM (only closed #4273), authPathM, PerfectMerkleTree query budget and the slug (zero). The closest priors are closed #4273, an SLH-DSA depth-one ADRS-log partition that prices no traversal budget, and closed #3024 on EthLib Merkle-root leaf-query complexity, a different pinned implementation with a leaf-only xor-hash attainment and no leaf/node budget formula or authentication-path saving.",
+  "limitations": "It prices the priced callbacks exactly: leaf callbacks spending exactly L queries and node-hash callbacks exactly N, on the unit oracle. It does not bound callbacks with path-dependent or address-dependent costs beyond those exact prices, does not count cache hits or shared subtrees across separate traversals, and does not price climbM verification or whole-tree root construction as a separate root statement; it identifies the least total budget of authentication-path generation at those callback prices.",
+  "research_direction": "Exact hash-query pricing of XMSS/FORS authentication-path generation: sibling-subtree cost with the queried leaf and root path saved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/QueryBound.lean",
+      "relationship": "Pinned upstream total-query upper bounds for merkleRootM and intrinsicAuthPathM from per-callback budgets. No least-budget direction, no exact authPathM price, no exact-count invariant."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/Monadic.lean",
+      "relationship": "Pinned upstream effectful merkleRootM, authPathM and intrinsicAuthPathM traversals for XMSS/FORS. Defines the programs priced here; no query-budget exactness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4273",
+      "relationship": "Closed SLH-DSA depth-one signing/root-reconstruction ADRS-log partition mentioning merkleRootM. Prices no traversal query budget and proves no least formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3024",
+      "relationship": "Closed EthLib Merkle-root leaf-query complexity: every leaf must be queried, xor hash attains 2^h. Different pinned implementation, leaf-only, no node-hash coordinate and no authentication-path budget."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1468, research head 36237555), bricks index (4010 bricks, merkleRootM/intrinsicAuthPathM/climbM zero hits), open PR titles (404), closed PR titles (2500) and GitHub PR search for merkleRootM/authPathM/intrinsicAuthPathM/slug (2026-12-25); upstream gives only upper bounds, closest priors #4273 (ADRS-log partition) and #3024 (EthLib leaf-query complexity).",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/QueryBound.lean",
+        "title": "VCVio perfect Merkle query bounds (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream upper-bound formulas; the root statement proves the authentication-path sibling-subtree formula least.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/Monadic.lean",
+        "title": "VCVio effectful perfect Merkle traversals (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines merkleRootM and authPathM, the XMSS/FORS traversals whose authentication-path cost is priced exactly here.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-perfect-merkle-authpath-query-budget-exact.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-perfect-merkle-authpath-query-budget-exact.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed.QueryBound]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact least query budget for VCVio perfect Merkle authentication-path generation (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
