@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact cache-extension frontier for cached Merkle authentication chains (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio Merkle extraction kernel (import VCVio.CryptoFoundations.MerkleTree.ExtractionKernel; dependencies []) the exact cache-extension frontier for cached authentication chains. Fix a NodeQueryModel and two random-oracle caches. Every ChainInCache authentication chain in the first cache -- over every skeleton, addressing, leaf index, leaf, root and proof -- remains a chain in the second cache if and only if the second cache preserves every answer the first cache gave to a model-constructed node query mkQuery a (l, r). Answers to queries outside the model range are irrelevant, and the condition is necessary: any dropped or changed constructed answer is realized by a one-internal-node skeleton whose left-leaf chain the second cache breaks. The signature 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) and FORS predicate are those of the underlying hash-based instantiation and unchanged; this pins exactly which cache evolution (commit phase to opening phase) keeps every cached XMSS/SPHINCS authentication chain valid.",
+  "novelty": "Upstream proves only sufficiency under a global cache extension (chainInCache_mono: cache1 <= cache2 preserves chains). It never localizes the hypothesis to the queries a chain actually inspects, nor shows any preservation condition is necessary. This result closes the frontier: preservation on model-constructed queries alone is sufficient for all skeletons and openings, and each such answer is individually necessary, realized by a one-step chain. No credited, locally merged or open/closed submission was found on this surface (searched 2026-12-25: GitHub PR search chainInCache_mono 0, ChainInCache mono 0, CacheAddsValue 0; nearest is the one-step extraction flip probability #4481, a probabilistic statement about a different quantity).",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations/MerkleTree/ExtractionKernel ChainInCache, chainInCache_mono, NodeQueryModel (pinned upstream)",
+      "relationship": "Upstream gives chain preservation under global cache extension; the localized exact condition on model-constructed queries and its necessity are proved here."
+    },
+    {
+      "reference": "post-quantum-signatures one-step Merkle extraction flip (#4481, closed)",
+      "relationship": "Nearest submission computes an exact flip probability for extraction; it does not characterize which cache changes preserve cached chains."
+    }
+  ],
+  "research_direction": "Exact cache-evolution conditions preserving cached Merkle authentication chains in hash-based signature extraction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-25: GitHub PR search (open and closed) chainInCache_mono 0, ChainInCache+mono 0, CacheAddsValue 0, NodeQueryModel only #4481 (flip probability); local pq-signatures submissions/artifacts no ChainInCache monotonicity result. Dead/occupied families avoided: merkle-opening-transcript, addressed/batch-opening variants, XMSS authpath, FS-abort, Fischlin, textbook/upgrade/census/readout/promise/directional."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chain-in-cache-extension-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chain-in-cache-extension-exact-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio@de1c84d6 and #print axioms Contribution.result is within propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream cache monotonicity is one-sided and global, localized it to model-constructed queries, and proved necessity by realizing any dropped answer as a one-step authentication chain."
+  },
+  "limitations": "Deterministic exact characterization for the pinned abstract extraction kernel: it does not bound collision or extraction probability for a concrete hash, instantiate SPHINCS/XMSS parameters, or give byte/gas floors or a FORS predicate. It characterizes preservation of already-cached chains, not creation of new chains by later queries."
+}
