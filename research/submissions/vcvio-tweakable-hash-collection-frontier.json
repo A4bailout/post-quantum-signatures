@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio TweakableHash Collection frontier: TweakReserved/TweakFresh append, monotonicity, and nodeHash injectivity (formal)",
+  "claim": "Exact tweak-discipline and node-hash algebraic laws for `TweakableHash` and `TweakableHashCollection` (`VCVio@de1c84d6`, SLH-DSA / SPHINCS+ `F, H, T_ℓ` abstraction, zero custom definitions in statement): (1) exact `TweakReserved` append characterization and subset monotonicity; (2) exact `TweakFresh` empty-challenge iff `t ∉ twsColl`; (3) bilinear `TweakFresh` splitting over `qs₁ ++ qs₂` and `tws₁ ++ tws₂`; (4) subset antitonicity of `TweakFresh`; (5) separate left and right injectivity of `nodeHash` from injectivity of `th.eval`.",
+  "novelty": "Search log (2026-12-25): scanned all 1483 merged and 400 open entries in `MuncleUscles/post-quantum-signatures`; zero merged or open PRs reference `TweakReserved`, `TweakFresh`, or `nodeHash`.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/Collection.lean",
+      "relationship": "Defines `TweakReserved`, `TweakFresh`, and `collectionOracle`; extended with append, empty-history, and monotonicity/antitonicity laws plus `nodeHash` injectivity transfer."
+    }
+  ],
+  "research_direction": "Exact TweakReserved/TweakFresh append, monotonicity/antitonicity, and nodeHash injectivity laws for VCVio TweakableHash collections.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/Collection.lean",
+        "title": "VCVio Tweakable Hash Collection Oracle",
+        "authors": [
+          "Matthias Meijers",
+          "Nicolas Consigny"
+        ],
+        "relationship": "Pinned VCVio module for SLH-DSA / SPHINCS+ tweak discipline.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      }
+    ],
+    "discovery_basis": "Proved exact append, empty, monotonicity/antitonicity, and nodeHash injectivity laws directly on VCVio's TweakableHash Collection API."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-tweakable-hash-collection-frontier.json",
+    "reproduce": "Verify `TweakableHashCollectionFrontier.result` with the pinned 6-checker verifier on `MuncleUscles/post-quantum-signatures`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBA802D56beAA5C51a18f5e78b032ee33EB439f7D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient). Upstream VCVio definitions are imported directly without copying."
+  },
+  "limitations": "Covers history-discipline predicates and algebraic `nodeHash` injectivity; probabilistic SM-DT-TCR/PRE bounds are separate."
+}
