@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Minimum retained signature results deciding an entire batch of native EthLib XMSS claim-set verdicts",
+  "claim": "Verdict.result characterizes which cached entry checks determine every native claim-set aggregate verdict under all completions of the missing Boolean results. Two native evaluations per request suffice. Equivalently each structurally admissible decoded list must be fully retained or contain a retained failed entry. An executable selector returns a shortest sufficient sublist of a supplied cache pool or reports impossibility.",
+  "novelty": "The proof couples accepted and rejected aggregates across a batch under a single partial verification table. Accepted lists force all their entries. A single retained negative result may cover many rejected lists. Structural failure has zero retention cost. The exact hitting condition and the two-completion criterion are both proved against native byte decoding and verification. The selector optimizes across the batch rather than adding independent per-proof costs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+      "relationship": "Defines the decoder and exact aggregate Boolean used for every completion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3229",
+      "relationship": "Claim set acceptance and order invariance. Here the missing verification results vary while the input proofs remain fixed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2746",
+      "relationship": "Entry-set invariance removes repeats but does not characterize which Boolean results can be omitted across batches."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3863",
+      "relationship": "My earlier proof minimizes equivalent proof bytes for every verifier. Here proofs are immutable and the cache is specialized to actual outcomes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4518",
+      "relationship": "Memoizes leanSPHINCS layers. This solves a minimum partial Boolean certificate problem for native XMSS aggregation."
+    }
+  ],
+  "research_direction": "Implementation correctness of shared verification result retention in XMSS aggregate batches",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "relationship": "Defines the decoder and exact aggregate Boolean used for every completion.",
+        "title": "EthLib XMSSChecks.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3229",
+        "relationship": "Claim set acceptance and order invariance. Here the missing verification results vary while the input proofs remain fixed.",
+        "title": "leanXMSS claim-set acceptance exact: acceptance determines claim set and verify, order/repeats invisible (formal)",
+        "authors": [
+          "ridhitaakhtee-collab"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3863",
+        "relationship": "My earlier proof minimizes equivalent proof bytes for every verifier. Here proofs are immutable and the cache is specialized to actual outcomes.",
+        "title": "Classifying every shortest universally equivalent EthLib XMSS claim-set proof",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4518",
+        "relationship": "Memoizes leanSPHINCS layers. This solves a minimum partial Boolean certificate problem for native XMSS aggregation.",
+        "title": "Pinned leanSPHINCS semantic layer memoization preserves all batch verification verdicts with exact cache support",
+        "authors": [
+          "DikaCream"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native claim-set semantics, equivalent proof compression and semantic memoization with fixed-batch result retention."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/verdict-cache.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/verdict-cache.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa developed the two-completion checker, proved exact sufficiency and the structural hitting condition, and implemented and verified minimum shared retention."
+  },
+  "limitations": "Cache keys include the full key, message and signature. Cached results must match the given predicate. The theorem concerns deterministic replay of this batch with a partial table. It counts retained results, not proof bytes or the cost of obtaining them. The exhaustive selector is exponential in pool size. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
