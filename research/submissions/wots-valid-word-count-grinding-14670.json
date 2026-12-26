@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact WOTS+C valid-word count at digit sum 128: grinding trials between 14670 and 14671 (formal)",
+  "claim": "SigTargetExtract.result: card of words Fin Sphincs.chainCount -> WinternitzDigit with digitSum = Sphincs.targetSum equals 23195210617839120199658819909693679. Since there are 4^64 words and count*14670 < 4^64 < count*14671, expected grinding trials for a checksum-valid word lie strictly between 14670 and 14671.",
+  "novelty": "Question-type change from credited #4767, whose limitations state exact: \"no grinding-cost, probability-of-success, or signature-security bound is proved.\" That record classifies strict-record saturation; it does not count checksum-valid words or price grinding. This root counts ALL words Fin Sphincs.chainCount -> WinternitzDigit with digitSum = Sphincs.targetSum exactly, 23195210617839120199658819909693679, the priced consequence is count*14670 < 4^64 < count*14671, so expected grinding trials lie between 14670 and 14671 (kept out of the root so no decide-trivial clause inflates triviality). Nearest read inside files: open #2279 two-codeword sumset subset bounds, closed #3353 target-sum polytope extreme points at sum 128; neither counts valid words nor prices grinding. Duplicate search same hour after measurement, paged incomplete=false: digitSum targetSum count words total 6, Winternitz digit sum 128 grinding total 3, checksum valid words count 64 digits total 3. Classical generating-function count priced novelty 1 harsh. Dependencies empty.",
+  "prior_art": [],
+  "research_direction": "Exact checksum-valid WOTS+C word count and grinding price at pinned chainCount/targetSum.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "post-quantum-signatures track repository",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Track repository; credited #4767 limitation quoted, nearest #2279 open and #3353 closed, neither counts valid words.",
+        "priority_evidence": "Searched 2026-12-26 same hour after measurement, three phrasings totals 6/3/3, incomplete=false paged."
+      }
+    ],
+    "discovery_basis": "Built and measured locally before duplicate search: base-2^130 digit extraction from (1+B+B^2+B^3)^64, wrapped compile exit 0 against local Statement stub with pinned definitions, canonical rendered 899, axioms propext/Classical.choice/Quot.sound, imports 8."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-valid-word-count-grinding-14670.json",
+    "reproduce": "pnp check research/submissions/wots-valid-word-count-grinding-14670.json --lean (no dependencies; SigTargetExtract.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Pinned chainCount=64, targetSum=128, digit base 4 only; classical generating-function count, novelty priced harshly at 1. Expected-trials reading assumes uniform independent words; no signature-security bound beyond that count is proved."
+}
