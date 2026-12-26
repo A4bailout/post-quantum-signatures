@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight multi-user parallel-QRPM (MAXDEPTH) single-permutation sponge XMSS & WOTS+C SUF-CMA, tweak-sharing floor, and Hegota 144-bit bounds",
+  "claim": "Proves `QrpmMuTightSigs.result` (1 direct dependency `pr-3974-617fb44c3bb5-df116986d9e0`, 0 self-defs in statement, `baselineOnlyStatement: true`, Policy v7 `semantics()` 30665 B, `IntakeProbe` Init: 59, Mathlib: 38, PolyFun: 1, QuantumFoundations: 8, VCVio: 17, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes tight multi-user bidirectional parallel-QRPM (`MAXDEPTH`) SUF-CMA security for single-permutation sponge `XMSS` and `WOTS+C` (`h = 0` and general tree height `h`) with **zero** multiplicative `u`, `2^h`, or `L` security loss on the online `d_v * Q_v` query term:\n\n1. **Part 1 (Simultaneous `N`-Chain Sponge Prefix-Swap + Conditioned-DAG Master Theorem)**: For any `N` domain-separated sponge chains of length `<= w` and any `M_post`-node sequential sponge DAG using tweaks disjoint from the active chain prefixes, any `d'`-round `Q'`-point bidirectional parallel-QRPM adversary succeeds in producing a valid chain predecessor with probability at most `2 * (C(N,3)/|Y|^2 + 4/|Y| + 16*d'*Q'*iYC) + 2*w^2 * (C(N,3)/|Y|^2 + (6*N + 4*(N*w + M_post))/|C| + 8*(d'+1)*(Q'+1)*iYC)` where `iYC = 1/|Y| + 2/|C|`. Eliminates both the naive `N`-fold hybrid loss and any `M_post` query blowup.\n2. **Part 2 (Tight `u`-User Height-`h` Single-Permutation Sponge `XMSS` & `WOTS+C` SUF-CMA)**: For `u` users, tree height `h` (`h = 0` recovers standalone `u`-user `WOTS+C`), `L` chains of length `w`, and any encoding `enc` that is either incomparable (with a non-maximal coordinate) or injective constant-sum (`sum_c enc(m, c) = S < L*w`, covering `WOTS+C`), with `N = u * 2^h * L`, `M = u * (2^h*(L*w + 1) + (2^h - 1))`, `d_v = d + L*w + 1 + h`, `Q_v = Q + L*w + 1 + h`, the multi-user SUF-CMA advantage is bounded by `C(M,3)/|Y|^2 + (2 + 2*w^2)*C(N,3)/|Y|^2 + 12/|Y| + 2*w^2*(6*N + 4*(N*w + M))/|C| + (48*d_v*Q_v + 16*w^2*(d_v+1)*(Q_v+1))*iYC` — completely free of multiplicative `u`, `2^h`, or `L` loss on `d_v * Q_v`.\n3. **Part 3 (Constructive Unsalted `u`-User Tweak-Sharing Separation Floor)**: Proves necessity of per-user tweak separation via an explicit `q`-query parallel-QRPM algorithm achieving `1 <= avgP + ((|Y| - q) / |Y|)^u`, showing linear-in-`u` degradation when `u` users share a tweak.\n4. **Part 4 (Concrete Hegota 144-bit `leanXMSS` & `SLH-DSA-128s` Tightness Inequalities)**: Machine-checks exact integer inequalities showing that at `u = 2^20`, `h = 20`, `w = 16`, removing the `N = u * 2^h * L` factor recovers `> 2^46` security-factor tightness for Hegota 144-bit `leanXMSS` (`L = 67`, `|Y| = 2^144`, `|C| = 2^288`, `d_v*Q_v = 2^120`) and `> 2^45` for `SLH-DSA-128s` (`L = 35`, `|Y| = 2^128`, `|C| = 2^256`) while all capacity and `C(M,3)/|Y|^2` terms stay strictly negligible.",
+  "novelty": "First machine-checked tight multi-user bidirectional parallel-QRPM (`MAXDEPTH`) SUF-CMA security proof for single-permutation sponge `XMSS` and `WOTS+C` with zero multiplicative `u`, `2^h`, or `L` loss on `d_v * Q_v`, matching constructive unsalted tweak-sharing separation floor, and machine-checked Hegota 144-bit `leanXMSS` & `SLH-DSA-128s` tightness bounds in Lean 4 over VCVio.\n\nChecked 2026-12-25 against `MuncleUscles/post-quantum-signatures`: merged `#3974` gives the base single-permutation parallel-QRPM conditioned-DAG 2-to-1/collision engine; merged `#4331` and `#4424` prove single-user (`u = 1`) sponge `XMSS` and `SPHINCS+` (`#4424` also has `2^h` / `L` chain structure without multi-user simultaneous prefix-swap tightness); open `#4569` proves lower bounds; open `#4603`/`#4619` work in the random-function AI-parallel-QROM rather than the single-permutation sponge QRPM. Key new proof steps: (i) simultaneous `N`-chain sponge prefix-swap + conditioned-DAG master theorem (`M1_SimPrefixSwap.lean`, `M2_SimChainMaster.lean`) eliminating `N = u * 2^h * L` hybrid loss via one-shot outer-product chain/DAG conditioning and `w^2` multi-step chain reduction; (ii) multi-user height-`h` sponge `XMSS` & `WOTS+C` reduction (`M3_MuXmssWotsTight.lean`) supporting both general incomparable and constant-sum `WOTS+C` encodings with zero `u`/`2^h`/`L` loss on `d_v * Q_v`; (iii) explicit `q`-query unsalted `u`-user tweak-sharing witness achieving `1 - ((|Y|-q)/|Y|)^u` (`M4_FloorsAndConcrete.lean`); and (iv) exact integer verification of the `> 2^46x` Hegota 144-bit `leanXMSS` and `> 2^45x` `SLH-DSA-128s` tightness margins.",
+  "research_direction": "Tight multi-user parallel-QRPM (MAXDEPTH) single-permutation sponge XMSS & WOTS+C SUF-CMA with zero u*2^h*L loss and Hegota 144-bit bounds",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): bidirectional parallel permutation oracle runtime, query-depth and charge bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3974 (pr-3974-617fb44c3bb5-df116986d9e0)",
+      "relationship": "Direct dependency: bidirectional parallel-QRPM conditioned-DAG permutation sponge collision and preimage engine (`permRT`, `seqEvalEmb`, `IsWidthBound`). This work builds a simultaneous `N`-chain prefix-swap master theorem on top of `#3974` to obtain multi-user `XMSS`/`WOTS+C` SUF-CMA with zero `u`, `2^h`, or `L` loss on `d_v*Q_v`."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4331",
+      "relationship": "Single-user parallel-QRPM sponge `XMSS` security proof. This work generalizes to `u`-user `XMSS` & `WOTS+C` (including constant-sum encodings), proves the simultaneous `N`-chain master theorem with zero `u*2^h*L` loss on `d_v*Q_v`, adds the constructive unsalted tweak-sharing floor, and verifies concrete Hegota 144-bit tightness."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4424",
+      "relationship": "Single-user parallel-QRPM sponge `SPHINCS+` (`FORS+C`/`PORS+FP`) SUF-CMA. Complementary to this work's multi-user `XMSS`/`WOTS+C` simultaneous `N`-chain tightness and tweak-sharing separation."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hulsing-Kudinov multi-target tweaked hash-based signature security framework adapted here to the multi-user single-permutation bidirectional parallel-QRPM sponge setting."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1282",
+      "relationship": "Hegota 144-bit `leanXMSS` (`u = 2^20`, `h = 20`, `L = 67`, `w = 16`, `|Y| = 2^144`) parameter regime analyzed in Part 4."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Multi-target tweaked chain/Merkle reduction paradigm extended here to the multi-user single-permutation bidirectional parallel-QRPM (`MAXDEPTH`) sponge model.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+        "authors": [
+          "Kai-Min Chung",
+          "Serge Fehr",
+          "Yu-Hsuan Huang",
+          "Tai-Ning Liao"
+        ],
+        "relationship": "Parallel (`MAXDEPTH`) quantum oracle analysis methodology reflected in the linear `d_v * Q_v` online term.",
+        "priority_evidence": "EUROCRYPT 2021 / IACR ePrint 2020/1305."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-25 found `#3974` (base parallel-QRPM sponge engine) and single-user `#4331`/`#4424`, with no multi-user parallel-QRPM sponge `XMSS`/`WOTS+C` SUF-CMA proof avoiding `u * 2^h * L` loss on `d_v * Q_v`, no constructive unsalted tweak-sharing floor, and no concrete Hegota 144-bit tightness verification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-multi-user-sponge-xmss-wots-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-multi-user-sponge-xmss-wots-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, direct dep `pr-3974-617fb44c3bb5-df116986d9e0`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `proof_body_uses` `['pr-3974-617fb44c3bb5-df116986d9e0']`, `leanexport` 278.61 MB / 5,460,938 lines, `bundle_hash` `d6743e00f88f3080cfde291ddc59e85ec9d0b0e93916fe78a3037d606b17b39f`, `statement_hash` `d6084b6ac0574c61c0e0728edbee26fcf9f527859e42c22b51187035cb74bf0e` (30665 B, 1 line), source 248951 B, bundle 253353 B, `IntakeProbe` `Init: 59, Mathlib: 38, PolyFun: 1, QuantumFoundations: 8, VCVio: 17, truncated: false, fallen: 0`, kernels: `leanchecker` 48.63s, `leanchecker-paranoid` 57.25s, `lean4lean` 60.2s, `nanoda_bin` 15.55s, `con-leche` 38.75s, `con-ron` 48.2s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3974-617fb44c3bb5-df116986d9e0",
+      "use": "Invokes `B_1683686b...P.result` directly in `QrpmMuTightSigs.result` via `apply_dep`, and builds the simultaneous `N`-chain prefix-swap master theorem (`M1_SimPrefixSwap`, `M2_SimChainMaster`) and `u`-user sponge `XMSS`/`WOTS+C` SUF-CMA reduction (`M3_MuXmssWotsTight`) on top of `#3974`'s bidirectional parallel-QRPM sponge runtime (`permRT`, `seqEvalEmb`, `truncH`, `IsWidthBound`) and conditioned-DAG theorems.",
+      "importance": "Essential foundation: provides the verified bidirectional parallel-QRPM permutation sponge runtime and conditioned-DAG collision/preimage bounds lifted here to tight multi-user `XMSS` and `WOTS+C` with zero `u * 2^h * L` loss on `d_v * Q_v`."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `QrpmMuTightSigs.result` importing `pr-3974-617fb44c3bb5-df116986d9e0`, and ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models a single ideal bidirectional random permutation `phi in Perm(X x C)` with non-adaptive per-user per-leaf signing transcript `signed : Fin u -> Fin (2^h) -> Option Msg` and domain-separated tweaks `tau : Fin M -> C` (Part 3 proves per-user tweak separation is necessary). Lifting to adaptive multi-user signing, multi-layer hypertrees (`XMSS^MT`), or auxiliary-input preprocessing in the single-permutation QRPM remains future work."
+}
