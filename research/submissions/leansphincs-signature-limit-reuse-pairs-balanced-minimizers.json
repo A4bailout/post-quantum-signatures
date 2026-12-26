@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact same-index reuse pair floor 9,826,343,808 at pinned leanSPHINCS signature limit, balanced minimizers only (formal)",
+  "claim": "At the pinned leanSPHINCS signature limit, at least 9,826,343,808 pairs of signatures necessarily share one hypertree index -- hence one FORS instance and every layer's one-time key, since the index determines treeOfIndex/leafOfIndex at every layer and the KeygenDomain.forsSecret domain -- and this same-index pair floor is exact, attained only by exactly balanced assignments. result (Lean 4.36.0, imports [Statement.LeanSphincs] at pinned leanVM b813e679, zero hypotheses, two statement definitions load/pairs) proves: for every assignment f of Sphincs.signatureLimit = 1,182,000,000 signatures to Sphincs.Index (2^26 = 67,108,864 indices), pairs f >= 9,826,343,808, where pairs counts same-index signature pairs sum_y C(load f y, 2); the round-robin assignment i |-> i mod 2^26 attains it with every load at most 18; and every assignment attaining the floor has load 17 or 18 on every index, so no unbalanced assignment is a minimizer. The floor is the tangent-line convexity bound C(l,2) >= 17*l - 153 summed over all indices (17*1,182,000,000 - 153*67,108,864 = 9,826,343,808), strict outside loads {17,18}, which also gives the minimizer characterization; axioms are exactly propext, Classical.choice, Quot.sound. No signature parameter set is proposed, so no 5-tuple/FORS predicate applies.",
+  "novelty": "The new quantity is the total same-index pair count at the pinned signature limit together with its exact minimizer characterization, not the heaviest load. The closed signature-limit index-reuse frontier (#2534) proves some index is reused at least 18 times, some at most 17, and the balanced assignment has fibres 18/17; the merged hypertree key-load minimax (#4333) proves per-layer heaviest-key loads 18/4509/1154297. Neither bounds the pair total for an arbitrary assignment: a single index reused 18 times contributes only C(18,2) = 153 pairs, so the heaviest-load floor alone is compatible with a pair total orders of magnitude below 9.8 billion, and balanced attainability alone does not exclude an unbalanced assignment with fewer pairs or an unbalanced minimizer. The tangent-line certificate C(l,2) >= 17*l - 153, with equality exactly at loads 17 and 18 and strict inequality elsewhere, summed against the exact load total 1,182,000,000 over 67,108,864 indices, excludes both: every assignment, however skewed or however the digest chooses indices, carries at least 9,826,343,808 same-index pairs, round-robin shows no larger floor holds, and any assignment attaining the floor is load-17-or-18 on every index. Each counted pair is a concrete reuse event for one FORS instance and all three hypertree one-time keys, which is the exposure the signature limit's security accounting must absorb; distributional max-load and moment records price random transcripts, not this deterministic floor and its minimizers. This resubmits the pair floor of closed #4532, whose verification stopped on the triviality rule because its third conjunct (equal indices give equal derived keys) was closed by rw+rfl; that conjunct is removed and replaced by the substantive balanced-minimizer characterization, and each of the three conjuncts was locally tested to not close under rfl/simp/decide/omega.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures closed PR #4532, same-index reuse pair floor at pinned leanSPHINCS signature limit (verification stopped, triviality)",
+      "relationship": "Same pair floor and round-robin attainment, but verification stopped before merit: its third conjunct (equal index implies equal treeOfIndex/leafOfIndex/forsSecret) was rw+rfl-trivial, 1 of 3 conjuncts over the 0.25 threshold. Ours removes that conjunct and replaces it with the substantive equality characterization -- every minimizer is load 17 or 18 on every index, via the strict tangent inequality -- so all three conjuncts are substantive; no merit verdict was reached on #4532."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #2534, leanSPHINCS signature-limit index-reuse frontier exact",
+      "relationship": "Proves some index reused at least 18 times, some at most 17, balanced assignment fibres 18/17, same pinned signatureLimit/Index. Ours does not restate heaviest/lightest load: it bounds the total same-index pair count of every assignment below by 9,826,343,808, which #2534 does not imply (one 18-fold index is only 153 pairs), proves that floor attained, and characterizes all minimizers as exactly balanced."
+    },
+    {
+      "reference": "post-quantum-signatures merged PR #4333, hypertree key-load minimax exact: limit loads 18/4509/1154297",
+      "relationship": "Per-layer minimax heaviest one-time-key load at the signature limit, round-robin attaining the ceiling. Ours is the bottom-index pair total and its minimizers, a different statistic: minimax load does not determine or lower-bound the sum of C(load,2) over indices, and #4333 states no pair count or minimizer characterization."
+    },
+    {
+      "reference": "post-quantum-signatures merged PR #1180, strided parallel leanXMSS signers: exact optimal same-leaf pair work and sharp capacity",
+      "relationship": "Generic core-Lean identity for ordered same-leaf pair work sum_l fiber*(fiber-1) over Fin q -> Fin (2^h) with baseline/excess decomposition, for stateful leanXMSS parallel signers. Ours is pinned to leanSPHINCS: Sphincs.signatureLimit and Sphincs.Index in the statement, unordered same-index pairs where one index carries the FORS instance and every hypertree layer's one-time key, the concrete floor 9,826,343,808 at q = 1,182,000,000 over 2^26 indices, and the load-17-or-18 minimizer characterization at those pinned parameters, none of which #1180 states."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #851, FORS/XMSS instance-reuse collision-pair law: mean, variance, pairwise uncorrelatedness",
+      "relationship": "Exact moments of the collision-pair count over enumerated uniform transcripts E[C] = C(q,2)/L. Ours is the deterministic minimum of the pair count over every assignment at the pinned limit, with attainment and minimizer characterization; an expectation over random transcripts does not floor any single assignment."
+    },
+    {
+      "reference": "post-quantum-signatures merged PR #904, fors-xmss-max-load-law (credited)",
+      "relationship": "Exact capacity threshold and tail sandwich for the maximum per-instance load over uniform independent transcripts. Ours is deterministic over every index assignment at the pinned limit and counts pairs with minimizers, not the distribution of the maximum; no uniformity or independence is assumed."
+    },
+    {
+      "reference": "post-quantum-signatures credited exceedance-factorial-moments-maxload",
+      "relationship": "First/second moments of the exceedance multiplicity sum_i C(load_i, r+1) over uniform transcripts. Ours is the r=1 pair sum itself but as a deterministic minimum over assignments at the pinned parameters, with exact minimizers, not an expectation over random transcripts."
+    },
+    {
+      "reference": "post-quantum-signatures credited fors-bounded-reuse-convexity-frontier",
+      "relationship": "Convexity threshold and balanced-load minimum for a FORS forgery-risk factor at k=2 under a load cap. Ours uses convexity of C(l,2) itself to floor the pair count at the pinned limit with no cap and no risk model, and characterizes minimizers; the extremal quantity and parameters differ."
+    }
+  ],
+  "research_direction": "Hypertree index-reuse security floor at the pinned leanSPHINCS signature limit: exact minimum same-index pair count, balanced minimizers only.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision rescan 2026-12-25: new slug absent on research (submissions/artifacts 404) and in PR search (0); balanced-minimizers reuse-pairs search 0; signature-limit reuse-pairs search read, nearest #4532 (own closed triviality stop, disclosed), #851 closed collision-pair moments and #1180 merged generic same-leaf pair work bodies read and disclosed; #4333 rechecked merged, #2534 closed; own open PRs on track 0. Earlier credited-slug/bricks scan (reserve6) found no pair-floor record. Each top-level conjunct locally tested: rfl/simp/decide/omega (and aesop) do not close any of the three."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-signature-limit-reuse-pairs-balanced-minimizers.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-signature-limit-reuse-pairs-balanced-minimizers.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the same-index pair total at the pinned signature limit as the unquantified reuse exposure, proved the exact floor 9,826,343,808 by the tangent-line convexity certificate C(l,2) >= 17*l - 153 summed over all 2^26 indices, proved round-robin attainment with loads at most 18, proved every minimizer is exactly balanced (load 17 or 18 everywhere) via the strict tangent inequality outside {17,18}, replacing the rw+rfl-trivial binding conjunct that stopped #4532, and verified locally (assembled --trust=0 compile, axioms trio, pp.all 3481B, canonical replica 4180B, external generated declarations 0, trivial-tactic self-test on all conjuncts)."
+  },
+  "limitations": "Deterministic index-assignment floor only: no digest distribution, grinding correlation, adaptive message choice, or forgery probability is modelled, and no EUF-CMA/QROM bound is claimed. Pairs are counted at the whole-index level (same FORS instance and same one-time key at every layer); per-layer key pair totals for the middle/top layers, whose keys are shared across indices, are larger and not stated. The round-robin assignment is an attainability witness, not a claim that the pinned signer chooses indices round-robin -- the signer derives the index from the message digest, and the floor and minimizer characterization apply to that assignment as to every other. No signature parameter set, byte/gas floor, or 5-tuple is claimed."
+}
