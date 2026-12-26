@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight DAG-conditioned parallel-QRPM (MAXDEPTH) adaptive grinding FORS+C & PORS+FP ITSR with zero M query blowup, 2-query floor, and SLH-DSA/Hegota bounds",
+  "claim": "Proves `QrpmDagGrindItsr.result` (2 direct dependencies `pr-3974-617fb44c3bb5-df116986d9e0` and `pr-3908-8c38cd5fd1b2-898390c7c421`, 0 self-defs in statement, `baselineOnlyStatement: true`, Policy v7 `semantics()` 31317 B, `IntakeProbe` Init: 61, Mathlib: 52, PolyFun: 1, QuantumFoundations: 13, VCVio: 17, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nStrengthens merged `#3908` (standalone unconditioned `FORS+C`/`PORS+FP` grinding ITSR) and eliminates the exponential `+ M` / `M^2` Event 4 hypertree-evaluation query blowup of merged `#4424` for multi-layer (`d >= 2`) single-permutation sponge `SPHINCS+` / `SLH-DSA` / `leanSPHINCS` in the bidirectional parallel-QRPM (`MAXDEPTH`):\n\n1. **Part 1 (General DAG-Conditioned Adaptive `G`-Attempt Grinding ITSR Master Theorem)**: Conditions on ANY `M`-node sequential sponge DAG `seqEvalEmb phi tau_D step` with tweaks disjoint from the message-hashing domain `c0` (`forall j, tau_D j != c0`) and `M < |Dig| * |{Pg}| * |C|`. For any adaptive `s`-signing, `G`-attempt grinding adversary with per-round depth/charge `(d_i, Q_i)` and final `(d_f, Q_f)` given the full `M`-node DAG transcript `tr`, the square-root winning probability satisfies the tight bound with **zero `+ M` query blowup** (`D_sim = 2*(sum d_i + d_f) + s`, `Q_sim = 2*(sum Q_i + Q_f) + s*G`), paying only tiny DAG-conditioning bias `s*M / (|Dig|*|{Pg}|*|C|)` and `|X|*|C| / (|X|*|C| - M)`.\n2. **Part 2 (DAG-Conditioned Adaptive Grinding `FORS+C` ITSR)**: Instantiates Part 1 for arbitrary hypertree height `H`, subtree height `a`, and `k_f` trees via `#3908`'s `targetCoverBound H a k_f s`, with zero `+ M` blowup.\n3. **Part 3 (DAG-Conditioned Adaptive Grinding `PORS+FP` ITSR)**: Instantiates Part 1 for arbitrary `H`, `N_p`, `k_p <= N_p` via `#3908`'s exact inclusion-exclusion `wu H N_p k_p s`, with zero `+ M` blowup.\n4. **Part 4 (Constructive DAG-Conditioned 2-Query Inverse-Oracle Grinding Separation Floor)**: Constructs an explicit 2-query bidirectional parallel-QRPM algorithm achieving exact winning probability `(|Rand|*|Msg| - 1) / (|X|*|C| - 1)` for any `M`-node DAG and reflexive `Cov`, proving that the `O(1 / (|X|*|C|))` floor is unavoidable in the bidirectional permutation model.\n5. **Part 5 (Exact Concrete `SLH-DSA-192s` & Hegota `C7` 144-bit Vacuity-vs-Tightness Bounds)**: Machine-checks exact integer inequalities showing that in multi-layer `SLH-DSA-192s` (`d = 7, h = 9`, `M > 2^81`, `M^2 > 2^162`) and Hegota `C7` 144-bit `leanSPHINCS` (`d = 2, h = 12`, `M > 2^43`, `M^2 > 2^86`), an unconditioned `+ M` Event 4 bound becomes vacuous while our DAG-conditioned bias stays `> 2^80x` (for `SLH-DSA-192s` at `s = 2^20`) and `> 2^4x` (for Hegota `C7` at `s = 2^16`) below `2^-500` / `2^-375`.",
+  "novelty": "First machine-checked DAG-conditioned bidirectional parallel-QRPM (`MAXDEPTH`) adaptive grinding ITSR theorem for `FORS+C` and `PORS+FP` with zero `+ M` hypertree-evaluation query blowup, matching constructive 2-query inverse-oracle grinding separation floor, and exact `SLH-DSA-192s` & Hegota `C7` 144-bit vacuity-vs-tightness bounds in Lean 4 over VCVio.\n\nChecked 2026-12-25 against `MuncleUscles/post-quantum-signatures`: merged `#3974` gives the base conditioned-DAG parallel-QRPM permutation engine; merged `#3908` proves unconditioned (`M = 0`) adaptive grinding `FORS+C`/`PORS+FP` ITSR; merged `#4424` proves 1-layer (`d = 1`) sponge `SPHINCS+` by paying `+ M` queries inside `#3908` (`M^2` blowup, which becomes vacuous for `d >= 2` hypertrees where `M = 2^(d*h) * ...`). Open `#4569/#4571/#4603/#4619` cover lower bounds and AI-parallel-QROM random-function models rather than DAG-conditioned single-permutation sponge QRPM. Key new proof steps: (i) conditioned fixed-point permutation ensemble `Pfix` and `SokFree` sampling with exact falling-factorial bias bound `s*M / |Sok|` (`G1_CondGrindItsr.lean`), eliminating the `+ M` query simulation penalty inside the grinding hybrid (`D_sim = 2*(sum d_i + d_f) + s`); (ii) fiberwise `seqEvalEmb` averaging over arbitrary `M`-node sponge DAGs yielding tight `FORS+C` and `PORS+FP` instantiations (`G2_Main.lean`); (iii) constructive 2-query inverse-oracle grinding floor for any `M`-node DAG; and (iv) `nanoda_bin`-safe exact integer verification of `SLH-DSA-192s` (`M > 2^81`) and Hegota `C7` 144-bit (`M > 2^43`) vacuity-vs-tightness margins.",
+  "research_direction": "Tight DAG-conditioned parallel-QRPM adaptive grinding FORS+C & PORS+FP ITSR with zero M query blowup for multi-layer SPHINCS+ and Hegota C7",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): bidirectional parallel permutation oracle runtime, query-depth and charge bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3974 (pr-3974-617fb44c3bb5-df116986d9e0)",
+      "relationship": "Direct dependency: bidirectional parallel-QRPM conditioned-DAG permutation sponge engine (`permRT`, `seqEvalEmb`, `seqEvalEmb_eq_iff`, `IsWidthBound`). Used here for the conditioned `M`-node DAG fiberwise averaging and `Pfix` relational recording bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3908 (pr-3908-8c38cd5fd1b2-898390c7c421)",
+      "relationship": "Direct dependency: unconditioned (`M = 0`) bidirectional parallel-QRPM adaptive grinding `FORS+C` (`targetCoverBound`) and `PORS+FP` (`wu`) ITSR theorem. This work generalizes `#3908` to arbitrary `M`-node sponge DAG conditioning with zero `+ M` query blowup."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4424",
+      "relationship": "1-layer (`d = 1`) single-permutation sponge `SPHINCS+` SUF-CMA proof whose Event 4 reduces to `#3908` by paying `+ M` queries (`M^2` blowup). This work removes the `+ M` / `M^2` blowup directly so multi-layer (`d >= 2`) `SLH-DSA` and Hegota `C7` hypertrees retain non-vacuous tight ITSR security."
+    },
+    {
+      "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+      "relationship": "FIPS 205 `SLH-DSA-192s` (`d = 7, h = 9, T = 17, a = 14, L = 51, w = 16`) multi-layer parameter regime verified in Part 5."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1282",
+      "relationship": "Hegota `C7` 144-bit `leanSPHINCS` (`d = 2, h = 12, T = 8, a = 16, L = 43, w = 8`) parameter regime verified in Part 5."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Tight multi-layer SPHINCS+ ITSR decomposition extended here to arbitrary `M`-node DAG-conditioned single-permutation bidirectional parallel-QRPM grinding.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+        "authors": [
+          "Kai-Min Chung",
+          "Serge Fehr",
+          "Yu-Hsuan Huang",
+          "Tai-Ning Liao"
+        ],
+        "relationship": "Parallel (`MAXDEPTH`) quantum oracle analysis reflected in the linear `D * Q` online term without `+ M` query blowup.",
+        "priority_evidence": "EUROCRYPT 2021 / IACR ePrint 2020/1305."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-25 showed merged `#3908` (unconditioned `FORS+C`/`PORS+FP` grinding ITSR) and merged `#4424` (1-layer sponge `SPHINCS+` paying `+ M` queries in Event 4, which causes an `M^2` blowup vacuous for `d >= 2` hypertrees like `SLH-DSA-192s` and Hegota `C7`). This work closes that exact gap directly on top of `#3974` and `#3908`."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-dag-cond-grinding-forsc-porsfp-itsr-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-dag-cond-grinding-forsc-porsfp-itsr-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, direct deps `pr-3974-617fb44c3bb5-df116986d9e0`, `pr-3908-8c38cd5fd1b2-898390c7c421`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `proof_body_uses` `['pr-3974-617fb44c3bb5-df116986d9e0', 'pr-3908-8c38cd5fd1b2-898390c7c421']`, `leanexport` 300.46 MB / 5,875,943 lines, `bundle_hash` `c66a9de021262c0e1ce6b4e935eed804c5f4ab4027ff7f055abea6ae6664b5bc`, `statement_hash` `1b9dd813acaa5894bcd8cb0fc44df0e9123d2123318bb9f74c3b18fde46a0b49` (31317 B, 1 line), source 156951 B, bundle 159608 B, `IntakeProbe` `Init: 61, Mathlib: 52, PolyFun: 1, QuantumFoundations: 13, VCVio: 17, truncated: false, fallen: 0`, kernels: `leanchecker` 49.67s, `leanchecker-paranoid` 58.43s, `lean4lean` 59.91s, `nanoda_bin` 16.31s, `con-leche` 40.3s, `con-ron` 50.2s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3974-617fb44c3bb5-df116986d9e0",
+      "use": "Invokes `B_1683686b...P.result` directly in `QrpmDagGrindItsr.result` via `apply_deps`, and uses `#3974`'s bidirectional parallel-QRPM permutation sponge runtime (`permRT`, `seqEvalEmb`, `seqEvalEmb_eq_iff`, `IsWidthBound`) and conditioned-DAG relational bounds to build `Pfix`/`SokFree` DAG-conditioned grinding ITSR.",
+      "importance": "Essential foundation: provides the bidirectional parallel-QRPM sponge DAG evaluation and conditioned permutation recording framework."
+    },
+    {
+      "id": "pr-3908-8c38cd5fd1b2-898390c7c421",
+      "use": "Invokes `B_1d823bf9...P.result` directly in `QrpmDagGrindItsr.result` via `apply_deps`, and reuses `#3908`'s grinding hybrid structure (`spongeRealRun`, `spongeHybridRun`), `FORS+C` cover bound (`targetCoverBound`, `P.z2`), and `PORS+FP` inclusion-exclusion bound (`wu`, `P.z9`) inside the DAG-conditioned master theorem.",
+      "importance": "Essential foundation: provides the unconditioned grinding definitions and exact `FORS+C` / `PORS+FP` combinatorial coverage bounds lifted here to arbitrary `M`-node DAG conditioning with zero `+ M` blowup."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `QrpmDagGrindItsr.result` importing `pr-3974-617fb44c3bb5-df116986d9e0` and `pr-3908-8c38cd5fd1b2-898390c7c421`, and ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Proves the DAG-conditioned adaptive grinding ITSR bound (Event 4) for any `M`-node sponge DAG with tweaks disjoint from `c0` (`forall j, tau_D j != c0`) and `M < |Dig| * |{Pg}| * |C|`. Combining this DAG-conditioned Event 4 engine with multi-user simultaneous-chain Event 1..3 bounds into an end-to-end `d`-layer hypertree `SPHINCS+` SUF-CMA theorem is the natural follow-up composition once both building-block bricks merge."
+}
