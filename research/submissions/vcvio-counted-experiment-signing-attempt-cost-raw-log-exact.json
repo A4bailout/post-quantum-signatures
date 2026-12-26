@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio counted signature experiment exact signing-attempt cost: attempt charge equals raw reply log length, rejected attempts included and sharp",
+  "claim": "In pinned VCVio, the counted signature experiment runs key generation, a signing-enabled adversary and final verification under a declared additive cost policy over phase-tagged ambient queries and signing attempts, recording the raw signing-reply log. Under the policy charging one per signing attempt and nothing for ambient queries in any phase, every observation of the counted experiment, for every signing view and adversary, has cost exactly the length of its raw reply log. Key generation, the adversary's own ambient hash queries, the signer's internal ambient queries and verification leak no charge into the attempt price, while every signing attempt pays one including attempts whose reply is a rejection. The price is sharp: for every n there is a signing view rejecting every attempt and an adversary making n attempts whose counted experiment attains cost n with n rejected replies in the log. Hence the least signing-attempt budget qS of a counted experiment is exactly its raw-log length, with no discount for rejected attempts.",
+  "novelty": "Upstream VCVio defines the counted experiment and proves cost erasure and policy erasure; it does not evaluate any concrete policy, does not identify a cost with the raw reply log, and does not price signing attempts or rejected replies. Screening 2026-12-25: credited research submissions (1465 slugs, research head bdcdc375; no counted, signing-attempt, attempt-cost or raw-log slug), the bricks index (4010 bricks; countedExperiment, signingAttempt, attemptPolicy and rawLog zero hits), GitHub open (396 titles) plus closed (2500 titles) PRs, and GitHub PR search for countedExperiment and signingAttempt (only closed #3276), attemptPolicy and the slug (zero). The closest priors are closed #3276, which decomposes an arbitrary policy's total cost into five phase-indicator costs without identifying the signing-attempt indicator with the observable raw-log length or attaining it with rejected replies, open #4563 on phase-charge identifiability and policy sum/scale splitting, which prices no concrete attempt policy, and closed #2895, which splits the raw log into returned plus rejected replies with no cost policy or experiment pricing.",
+  "limitations": "It prices signing attempts only, under the unit attempt policy with ambient queries free in every phase: it does not bound ambient hash work of key generation, adversary, signer or verification, does not split the attempt price between returned and rejected replies beyond counting both, and does not bound the adversary's signing-query budget a priori; it identifies the realised attempt cost of each counted observation with its raw-log length and shows every length is attained.",
+  "research_direction": "Signing-query budget frontier for hash-based signatures: exact qS pricing of counted unforgeability experiments, rejected attempts included.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/CountedExperiment.lean",
+      "relationship": "Pinned upstream countedExperiment with phase-tagged ambient and signing-attempt events, cost erasure and policy erasure. No concrete policy evaluation, no cost equals raw-log length, no rejected-attempt pricing or sharpness."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningView.lean",
+      "relationship": "Pinned upstream SigningView with raw reply log and returned-pair freshness. Defines the log whose length the attempt cost equals; no counted cost policy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3276",
+      "relationship": "Closed phase-cost decomposition: total cost is the sum of five phase-indicator costs for an arbitrary policy. Does not identify the signing-attempt indicator cost with raw-log length, nor attain it with rejected replies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4563",
+      "relationship": "Open counted-experiment policy frontier on phase-charge identifiability and policy sum/scale splitting. Prices no concrete signing-attempt policy against the raw log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2895",
+      "relationship": "Closed SigningView returned plus rejected equals raw log split. No cost policy, no counted experiment, no attempt budget."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1465, research head bdcdc375), bricks index (4010 bricks, countedExperiment/signingAttempt/attemptPolicy/rawLog zero hits), open PR titles (396), closed PR titles (2500) and GitHub PR search for countedExperiment/signingAttempt/attemptPolicy/slug (2026-12-25); upstream gives only erasure laws, closest priors #3276 (phase decomposition), open #4563 (policy identifiability) and #2895 (returned/rejected split).",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/CountedExperiment.lean",
+        "title": "VCVio counted signature experiment (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines countedExperiment, Event.signingAttempt and the raw reply log whose length the root statement identifies with the unit attempt cost.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningView.lean",
+        "title": "VCVio signing view and raw reply log (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines SigningView and the raw signing-reply log counted by the exact attempt price.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-counted-experiment-signing-attempt-cost-raw-log-exact.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-counted-experiment-signing-attempt-cost-raw-log-exact.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.SignatureAlg.CountedExperiment]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact signing-attempt cost frontier for the VCVio counted signature experiment (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
