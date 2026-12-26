@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS WOTS+C mode census sharp frontier: most frequent digit 23-59 times, never 58 (formal)",
+  "claim": "Proves Contribution.leanxmss_mode_census_frontier in Lean 4.36.0 over the pinned Statement.LeanXmss (leanEthereum/leanVM@b813e679). For a WOTS+C Encoding (64 chains) with HashSig.digitSum = LeanXmss.targetSum = 133, let c0..c3 count chains by digit value. (1) Census law: c0+c1+c2+c3=64 and c1+2*c2+3*c3=133, with c0<=19, c1<=29, c2<=59, 5<=c3<=44. (2) Sharp mode frontier: the most frequent digit value occurs at least 23 and at most 59 times, but never exactly 58 times, and every other count 23..59 is attained by a valid encoding. (3) The least frequent value occurs at most 9 times (auxiliary theorem in source: every count 0..9 is attained). (4) Both mode endpoints have a unique census: mode 23 iff (c0,c1,c2,c3)=(0,18,23,23), and mode 59 iff (0,0,59,5). (5) Any encoding returned by LeanXmss.Codeword.decode has digitSum = targetSum, so the same census frontier applies to decoded codewords.",
+  "novelty": "Dedup 2026-12-25, GitHub org:MuncleUscles open+closed+merged: theorem name 0, slug phrase searches give no same statement, 'most frequent digit codeword' and 'least frequent digit codeword' give no mode/min census spectrum (2 and 0 hits, unrelated). Nearest neighbours state different quantities: closed #4118 level-profile gives counts of digits at least 1/2/3 (45..64/35..64/5..44), not the maximum digit-value frequency or its gap at 58; closed #3347 is the digit-1 count spectrum 0..29 alone; closed #3070 histogram profile law is about forgery counts from two reveals depending on the meet histogram, not a single codeword's mode. This record is the exact mode census frontier at targetSum 133: mode in 23..59 with a sharp gap at 58 (mode 58 would force c2=58 and six remaining digits in {0,1,3} summing to 17, impossible), full attainment elsewhere, unique endpoint censuses, and the least-frequent bound 9. It is unrelated to the rejected dependence family (secret derivation / FORS opening coordinates): different functions (Encoding/digitSum/Codeword.decode), different statement type. Three-gate dedup: credited ledger, bricks slugs and open+merged PRs were swept as above; re-sweep on claim day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned specification defining Encoding, chainCount, targetSum and Codeword.decode, quantified over unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4118",
+      "relationship": "Closed level-profile frontier: counts of digits at least 1/2/3; this candidate is the maximum digit-value frequency (mode) with gap at 58, a different quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3347",
+      "relationship": "Closed digit-1 count spectrum 0..29; single-value count only, no mode bound, gap, or endpoint census classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3070",
+      "relationship": "Closed forgery-surface histogram profile law for two reveals; no single-codeword mode census frontier is stated there."
+    }
+  ],
+  "research_direction": "Exact digit census frontiers for pinned leanXMSS WOTS+C codewords",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "Pinned Statement.LeanXmss statement (leanVM b813e679)",
+        "authors": [
+          "upstream contributors"
+        ],
+        "relationship": "Baseline definitions imported unchanged; exact census frontier proved over them.",
+        "priority_evidence": "Dedup evidence as stated in novelty: GitHub org search open and closed plus local candidate-bank grep at candidate preparation; re-sweep on claim day."
+      }
+    ],
+    "discovery_basis": "Read pinned formal/Statement/LeanXmss.lean at b813e679: chainCount 64 and targetSum 133 force the digit census equations; capping every count at 22 caps the digit sum at 132, mode 58 forces c2=58 with an impossible remainder, and threshold-block witnesses attain every other mode count. Imports single-listed, source carries no import line."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-mode-census-frontier.json",
+    "reproduce": "pnp check research/submissions/leanxmss-mode-census-frontier.json; assemble verifier import Init plus artifact imports [Statement.LeanXmss] plus source and compile with Lean 4.36.0 --trust=0; #print axioms Contribution.leanxmss_mode_census_frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6368D5d9bA0c4a525149351Ba16686a3Eeeba947",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Stated and proved the mode census frontier, the gap at 58, endpoint census classifications and the least-frequent bound for pinned leanXMSS WOTS+C codewords."
+  },
+  "limitations": "Combinatorial statement about valid encodings only: no probability, grinding, hash-call or security bound, and no claim that a given digest decodes to a prescribed mode count. Mode is the maximum digit-value frequency, not a level profile or single-value count."
+}
