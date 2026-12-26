@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Concrete r-way collision bound for the pinned logging oracle: C(n,r) over the (r-1)st power of the smallest answer count",
+  "claim": "Directly over the pinned VCVio@de1c84d6 logging oracle (OracleComp.QueryTracking.Birthday), for every computation with a total query bound n and every r: the probability that the query log holds an r-way collision, meaning r distinct positions carrying pairwise distinct inputs and one common output, is at most C(n,r) divided by the (r-1)st power of the smallest answer count. The collision event is written out in the statement over an explicit list of log positions, so the statement mentions no contributor-defined constant.",
+  "novelty": "The delta is an induction over r log positions with reindexing, which the pinned two-way proof does not contain and does not need. Two lemmas carry it. First, a targeted multi-position bound: that every position in a given list carries an output equal to one fixed value costs the (-k)th power of the answer count for k positions. Its load-bearing case composes two query events multiplicatively, the query that first supplies the common value against the fixed-value match on all later positions, which is where the (r-1) exponent comes from. Second, a per-tuple bound in which the first position is free and supplies the value the rest must match. Both induct over the computation while carrying a set of log positions through each query: the matched position is erased and the remaining ones decremented, and the list must be kept duplicate-free for the length arithmetic of the exponent to hold, so the nodup hypothesis is carried rather than assumed away. The pinned per-pair step cannot be iterated in its place, because it bounds one pair at a time and gives no exponent. The r = 2 case of this statement is already the library's prEvent_logCollision_le_birthday_total_tight, with the same bound; the generalisation is not a restatement of it, since an r-way collision is in particular a collision, so that bound applies to the r-way event and yields C(n,2)/|C| -- which does not improve as r grows and is exponentially weaker than C(n,r)/|C|^(r-1) in exactly the regime the published threshold for r-way collisions describes. Nothing in the pinned library states an r-ary collision event, and the brick index returns nothing on any track for a multi-collision birthday bound, an exact r-collision probability, or the classical threshold. The counting half is Mathlib's and is used as such, card_powersetCard for C(n,r); the probabilistic half is not, as Mathlib states nothing about query logs.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 VCVio/OracleComp/QueryTracking/Birthday.lean, prEvent_logCollision_le_birthday_total_tight",
+      "relationship": "The r = 2 case of this statement, with the same bound C(n,2)/|C|. Its argument is a per-pair bound plus a union bound over pairs; that per-pair step bounds one pair at a time and carries no exponent, so it does not extend to r positions. This record replaces it with a targeted multi-position lemma and keeps only the union bound, now over the C(n,r) position sets."
+    },
+    {
+      "reference": "VCVio@de1c84d6 VCVio/OracleComp/QueryTracking/Birthday.lean, prEvent_log_output_match_le",
+      "relationship": "The one-position case of the targeted lemma proved here: a single log position carrying an output HEq-equal to a fixed value costs one factor of the answer count. The multi-position statement and its multiplicative composition through the supplying query are new here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#2664",
+      "relationship": "A sharp two-way bound in a different framework: a SharpBirthday cache potential over the cache-side Collision event of romImpl, bounding q(q-1)/(2 card R) for an extraction-based experiment. Not a generalisation target of this record and not generalised by it: different oracle implementation, different event, no r, no position list and no binomial coefficient."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research tree, artifacts importing VCVio.OracleComp.QueryTracking.Birthday",
+      "relationship": "There are none. Checked across the research artifact tree at the head this branch was built on: no artifact imports this module, so no credited record states anything over the pinned two-way birthday machinery, and this record is the first to build on it."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1096",
+      "relationship": "A Joux multicollision attack on hash-then-sign: multicollisions built by chaining two-way collisions in an iterated hash, a different object from r positions of one random oracle sharing an answer, and an attack rather than a probability bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3498 and MuncleUscles/pq-theory#3535",
+      "relationship": "Liu-Zhandry quantum multi-collision upper bounds in the parallel QROM, stated over Quantum.QuantumComp and qromBatchSpec. A different model and a different quantity, with no formal implication either way with the classical logging-oracle bound stated here."
+    }
+  ],
+  "research_direction": "The cache-based r-ary analogue over the same file's CacheHasCollision, and whether the union bound's slack can be removed for r at least 3.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found by screening the pinned library's probability bounds for quantities whose two-way case is proved and whose r-ary case is absent, then checking the brick index and every corpus on the machine for an r-ary statement over the same module."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-rom-r-way-collision-birthday-bound.json",
+    "reproduce": "Formal Lean over VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34, Lean v4.36.0, axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean -M 12000 on the artifact source as its only file, in a checkout at that commit with VCVio.OracleComp.QueryTracking.Birthday compiled; the build returns exit 0 with no output. The statement mentions no contributor-defined constant: it quantifies over an explicit list of log positions, and the three definitions in the file are reachable only from the private lemmas. The submitted artifact is 13739 bytes, sha256 61c130e13850dd005154361f5763ad7c925660178f414881b06877c3b01c8747; its embedded Lean source is 13298 bytes, sha256 a60bc37954f430687903886731ba801e75405395532fef7b3da921c1114ecbf5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof of the r-way bound, of the targeted multi-position lemma it rests on, and of the per-tuple lemma in which the first position is free: the reindexing that carries a set of log positions through one query, and the multiplicative composition of a fixed-value match with the query that supplies the value."
+  },
+  "limitations": "The model is the pinned classical logging oracle, whose answers are independent fresh draws; the cache-based collision event of the same file is not covered, and neither is any quantum adversary. The bound is not claimed tight for r at least 3: the union bound over position sets is the only step that loses, and the loss is the usual inclusion-exclusion slack. The hypothesis that the smallest answer count is minimal across oracle indices is the pinned file's own, carried unchanged."
+}
