@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio GPV salt-collision exact frontier: Pr = 1-prod(1-|c_j|/|Salt|), supremum attained, collisionBound never attained, TV hop exact (formal)",
+  "claim": "Proves `GPVSaltExact.result` (0 dependencies) against the pinned `VCVio@de1c84d6`, importing `GPVHashAndSign/CollisionTelescope.lean` unchanged; axioms `propext`, `Classical.choice`, `Quot.sound`.\n\nModel (upstream's). `saltSeq c n` draws `n` fresh uniform salts; the `j`-th is checked against a recorded cache `c j : Finset Salt` (a fresh signing salt hits a recorded random-oracle input). Upstream proves only upper bounds: `Pr[saltSeq c n] <= sum_{j<n} |c j|/|Salt|` (`prEvent_saltSeq_le`); under the cache budget `|c j| <= j + qHash`, `Pr <= collisionBound = (qSign + qHash)^2 / (2|Salt|)` (`prEvent_saltSeq_le_collisionBound`); and the salt-inclusive sign-then-hash hop `TV(signRunF stepReal, signRunF stepProg) <= Pr[saltSeq c qSign]` (`signRunF_measureTVDist_le_saltSeq`), hence `<= collisionBound` (`signRunF_measureTVDist_le_collisionBound`). Write N = |Salt| and supVal = 1 - prod_{j<qSign} (1 - min(j + qHash, N)/N).\n\nStatement. For every finite nonempty Salt and all qSign, qHash:\n(A) Exact law: `Pr[saltSeq c n] = 1 - prod_{j<n} (1 - |c j|/N)` for every cache family c and every n.\n(B) Exact supremum under the budget: every c with `|c j| <= j + qHash` has `Pr[saltSeq c qSign] <= supVal`, and saturating caches (`|c j| = min(j + qHash, N)`) attain it.\n(C) `collisionBound` is never attained: every budgeted c has `Pr <= G = (qSign(qSign - 1) + 2 qSign qHash)/(2N)` and `Pr + (qSign + qHash^2)/(2N) <= collisionBound`; `collisionBound - G = (qSign + qHash^2)/(2N)` exactly; and `Pr = collisionBound` iff `qSign = qHash = 0`.\n(D) G is the exact first-order term: if `qSign + qHash <= N + 1` then `G - G^2/2 <= supVal <= G`.\n(E) The union bound `prEvent_saltSeq_le` is an equality iff at most one of the caches `c 0, ..., c (n-1)` is nonempty.\n(F) The coupling is exact: the TV distance of the hop is at most supVal for every step pair that agrees off the cache and every budgeted c (any state type), and a recording step pair (`stepReal` stores whether the salt hit the cache, `stepProg` keeps the state) with saturating caches attains TV = supVal. So supVal is the exact supremum of the left side of `signRunF_measureTVDist_le_collisionBound`.\n(G) One signing query: supVal = min(qHash, N)/N, against `collisionBound = (1 + qHash)^2/(2N)`. The upstream bound overshoots by a factor of at least (1 + qHash)^2/(2 qHash) >= qHash/2, which is unbounded.\n\nProof. (A) induction through upstream's exact recursion `prEvent_saltSeq_succ`. (B) the product is antitone in each hit probability, `|c j| <= min(j + qHash, N)`, and saturating subsets attain. (C) (A) with `1 - prod(1 - a_j) <= sum a_j` and the Gauss sum. (D) second-order Bonferroni, by induction. (E) induction: equality forces `a_n (1 - prod_{j<n}(1 - a_j)) = 0`. (F) the recording pair's real run ends in state `true` with probability exactly `Pr[saltSeq c n]` and the programmed run never does, so upstream's `abs_prEvent_toReal_sub_le_measureTVDist` gives TV >= Pr, and upstream's coupling gives TV <= Pr.",
+  "novelty": "First exact determination of the GPV salt-collision term in the pinned VCVio. Upstream `CollisionTelescope.lean` (GPV08, Proposition 6.2) proves only the union bound and the birthday estimate `collisionBound = (qSign + qHash)^2/(2|Salt|)`, and nothing about attainment. This contribution gives:\n- the exact probability for every cache family;\n- the exact supremum under the budget, shown to be attained;\n- a proof that `collisionBound` is loose by exactly `(qSign + qHash^2)/(2|Salt|)` above the first-order term `G = qSign(qSign - 1 + 2 qHash)/(2|Salt|)`, and is attained only at `qSign = qHash = 0`;\n- the iff condition for equality in the union bound;\n- a proof that the salt-inclusive TV hop is attained exactly, so the hop's true worst case is supVal, not collisionBound.\n\nConsequence. The `qHash^2` part of the GPV salt term is an artefact of the estimate `(qSign + qHash)^2/2`. The true worst case is linear in `qHash` (about `qSign qHash/|Salt|`), so with few signing queries the upstream term is too large by a factor of order `qHash/(2 qSign)`.\n\nDistinct from the credited GPV and hash-and-sign records: #4334 (SUF collision slack), #4309 (programmed-preimage optimal adversary), #4000 (EUF collision partition), #3968 (trapdoor guessing floor), #3718 (regularity fiber law) and #3695 (completeness transport). None of these touches `saltSeq`, `collisionBound` or `signRunF`. Search on 2026-12-25 of the research branch and of all 404 open PR heads: no file mentions `saltSeq`, `collisionBound` or `signRunF`.",
+  "research_direction": "Exactness of the hash-and-sign (GPV/Falcon) random-oracle programming hops in the pinned VCVio",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/GPVHashAndSign/CollisionTelescope.lean",
+      "relationship": "Defines saltSeq, collisionBound and signRunF, and proves the upper bounds prEvent_saltSeq_le, prEvent_saltSeq_le_collisionBound, signRunF_measureTVDist_le_saltSeq and signRunF_measureTVDist_le_collisionBound, together with the exact recursion prEvent_saltSeq_succ. Imported unchanged and used by name; this contribution proves the matching exact values."
+    },
+    {
+      "reference": "C. Gentry, C. Peikert, V. Vaikuntanathan, Trapdoors for hard lattices and new cryptographic constructions, STOC 2008 (ePrint 2007/432), Proposition 6.2",
+      "relationship": "Source of the salt-collision term of the probabilistic hash-and-sign proof that upstream formalizes as collisionBound."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4334, #4309, #4000, #3968, #3718, #3695 (credited GPV and hash-and-sign records)",
+      "relationship": "Other exact results on pinned VCVio GPVHashAndSign and HashAndSign, about different hops (SUF collision slack, programmed preimages, EUF partition, trapdoor guessing, regularity, completeness). None concerns the salt-collision telescope."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2007/432",
+        "title": "Trapdoors for Hard Lattices and New Cryptographic Constructions",
+        "authors": [
+          "Craig Gentry",
+          "Chris Peikert",
+          "Vinod Vaikuntanathan"
+        ],
+        "relationship": "Probabilistic hash-and-sign proof whose salt-collision term is determined exactly here.",
+        "priority_evidence": "STOC 2008; Cryptology ePrint Archive, Report 2007/432."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/CollisionTelescope.lean",
+        "title": "GPV Hash-and-Sign: The Salt-Collision Telescope",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Pinned upstream upper bounds that this contribution makes exact.",
+        "priority_evidence": "Pinned in the post-quantum-signatures Policy v7 (VCVio@de1c84d6)."
+      }
+    ],
+    "discovery_basis": "Scanned the theorems with inequality conclusions in pinned VCVio's CryptoFoundations, filtered out names cited in any research submission or open PR head, and read CollisionTelescope.lean. Its docstrings present collisionBound as a birthday estimate with no attainment statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-salt-collision-exact-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-gpv-salt-collision-exact-frontier.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally, the source compiles with `lean` against the pinned VCVio (GPVHashAndSign.CollisionTelescope built with lake) with 0 errors, and `#print axioms GPVSaltExact.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Identified the gap, stated and proved the exact law, the budget supremum and its attainment, the collisionBound gap and non-attainment, the Bonferroni bracket, the union-bound equality characterization and the exact TV attainment. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  },
+  "limitations": "(1) Upstream's abstract model: the caches `c j` are fixed sets, as in `saltSeq` and `signRunF`, not adaptively chosen by an adversary. The supremum is over fixed budgeted caches and over the step pairs of `signRunF_measureTVDist_le_saltSeq`. It is not shown that a GPV adversary against the full EUF-CMA game can realize the saturating caches, so the end-to-end GPV advantage bound is improved only through these hop statements.\n(2) The budget is upstream's `|c j| <= j + qHash`. Caches that overlap (a signing salt equal to a hashed input) are not modelled separately, since they only shrink `|c j|`.\n(3) The Bonferroni bracket (D) is stated for `qSign + qHash <= |Salt| + 1`, where no cap binds. Above that, (B) still gives the exact value.\n(4) The other GPV hops (the one-way and min-entropy branch and the collision-finding reduction) are not treated."
+}
