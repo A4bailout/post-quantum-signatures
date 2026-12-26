@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Minimum reusable XMSS reply dictionary preserving every ordered prover witness and native aggregate acceptance",
+  "claim": "Directory.result proves that for any collection covering the demanded key and message pairs with verifying replies, a right-biased compactor retains a sublist no longer than any covering tagged collection. Expanding that sublist yields exactly the same ordered signature arrays as expanding the original, and every prover satisfying the pinned ProveCompleteOn obligation returns an accepted aggregate on those rows.",
+  "novelty": "An implementation may receive stale, invalid, redundant or foreign replies. The selected value must be preserved even when a tag has several distinct verifying signatures. The algorithm skips invalid entries and retains just the last valid occurrence per requested tag. A single invariant relates stable sublist order, unique tags, successful lookup support and extensional equality on all demanded positions. Minimum length is proved against arbitrary covering inputs. Native completeness is used on fully expanded rows without assuming aggregate reordering or duplicate invariance.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Defines the nested positional signature relation in ProveCompleteOn."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4097",
+      "relationship": "My dispatcher consumes one reply per occurrence with exact permutation conservation. Here a single item can cover multiple positions and the final selected signatures are preserved through deletion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2242",
+      "relationship": "Counts distinct aggregate claims. The new result compacts actual replies, including multiple alternatives and invalid entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+      "relationship": "Claim-set proof encoding sizes. The present implementation operates before proving and uses arbitrary complete native provers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+      "relationship": "My earlier decoder reads a full ordered signature matrix, without sharing witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3855",
+      "relationship": "My cache resumption proof concerns serialized claim-set entries and additional bytes, not exact witness arrays under ProveCompleteOn."
+    }
+  ],
+  "research_direction": "Implementation correctness of witness assembly for the EthLib XMSS aggregate prover",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Defines the nested positional signature relation in ProveCompleteOn.",
+        "title": "EthLib prover obligations",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4097",
+        "relationship": "My dispatcher consumes one reply per occurrence with exact permutation conservation. Here a single item can cover multiple positions and the final selected signatures are preserved through deletion.",
+        "title": "Assembling unordered XMSS replies into native prover rows with exact multiplicity and full signature conservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2242",
+        "relationship": "Counts distinct aggregate claims. The new result compacts actual replies, including multiple alternatives and invalid entries.",
+        "title": "EthLib leanXMSS aggregate claims exact frontier: length, membership and emptiness iff, distinct claims at most total with equality iff duplicate-free",
+        "authors": [
+          "lten033700473"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+        "relationship": "Claim-set proof encoding sizes. The present implementation operates before proving and uses arbitrary complete native provers.",
+        "title": "EthLib claim-set XMSS aggregate proofs are exact: accepted sizes are 1620*n for n>=distinct claims, duplicate padding free, foreign padding rejected",
+        "authors": [
+          "jinlimen956-lgtm"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the positional EthLib prover contract with prior multiset dispatch, distinct claim counting and claim-set proof encodings."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reply-dict.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/reply-dict.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the right-biased compactor and proved lookup preservation, minimum size, exact ordered row reconstruction and native acceptance."
+  },
+  "limitations": "Each retained item carries one public key, one message and one signature. Length measures tagged items, not distinct signature byte strings or proof size. Witness reuse means copying an already verifying signature into identical claim positions. No signing operation is performed. The code uses linear searches. The theorem assumes input coverage and the acceptance conclusion requires prover completeness. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
