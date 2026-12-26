@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Reduce a HashSig Merkle layer in its own array with exact surviving siblings and untouched external slots",
+  "claim": "Stripe.result proves that a level-by-level array implementation starting from any native HashSig buildTree layer of power-of-two width produces the native root, preserves array size, preserves every slot outside the addressed layer, and leaves the unselected child digest of every pair at its original address through all subsequent levels. The layout can be any injective address map and the overwritten side may change per level.",
+  "novelty": "The sweep reads both children from the already modified buffer before overwriting one. A partial-pass invariant separates completed pairs from all unread slots. Composing the survivor address maps gives an exact physical location for the final root and all retained sibling values, including noncontiguous input layouts and alternating overwrite choices.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L128-L136",
+      "relationship": "Supplies the native digest and node address specification for all stored values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4616",
+      "relationship": "My earlier worklist uses a separate digest stack and simulates recursive effects. Here overlapping reads and writes share an array."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+      "relationship": "My earlier traversal explicitly collects requested path entries. Here unselected siblings survive automatically in the original buffer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4459",
+      "relationship": "Proves fold and build correctness abstractly. Here each array update and the residual layout are certified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/338",
+      "relationship": "Halves a path chain-value batch. This implements a full layer reduction with arbitrary injective addresses."
+    }
+  ],
+  "research_direction": "Implementation correctness of leanXMSS Merkle layer storage and parent computation",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L128-L136",
+        "relationship": "Supplies the native digest and node address specification for all stored values.",
+        "title": "HashSig buildTree",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4616",
+        "relationship": "My earlier worklist uses a separate digest stack and simulates recursive effects. Here overlapping reads and writes share an array.",
+        "title": "An explicit worklist for pinned HashSig buildTree with effect preservation and exact digest stack and step budgets",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+        "relationship": "My earlier traversal explicitly collects requested path entries. Here unselected siblings survive automatically in the original buffer.",
+        "title": "Construct exact shared leanXMSS signing paths during root computation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4459",
+        "relationship": "Proves fold and build correctness abstractly. Here each array update and the residual layout are certified.",
+        "title": "HashSig walkChain semigroup law, arbitrary-height foldPath/buildTree completeness, and payload locality",
+        "authors": [
+          "pcong5239"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native recursive build with worklist, cache collection and path construction proofs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stripe-tree.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/stripe-tree.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa wrote the overlapping array reduction, proved per-pass and whole-tree memory invariants, and tested against a separate immutable tree model."
+  },
+  "limitations": "The node and leaf functions are deterministic Id computations. The input layer must contain the native digests and its address map must be injective. The theorem concerns array semantics. It does not guarantee physical allocation reuse by a backend or bound recursion stack space. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
