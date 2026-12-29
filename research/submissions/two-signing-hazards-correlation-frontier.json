@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Two signing hazards exact correlation frontier: disjoint (1-e1-e2)^q to nested (1-max e1 e2)^q, both attained",
+  "claim": "Candidate.result over pinned VCVio QueryImpl, simulateQ and prEvent (VCVio@de1c84d6): in an exact-q signing session, for every ambient spec, signing spec, state type, outer handler, signing handler, two absorbing hazard predicates bad1 and bad2, and exact per-signing marginals e1 and e2 from every jointly non-hazard state, survival of both hazards lies between (1-e1-e2)^q and (1-max e1 e2)^q. Both extremes are attained at the same marginals e1=e2=1/(q+2), proved in marginals2: disjoint uniform draws on Fin (q+2), raising bad1 on draw 0 and bad2 on draw 1, attain the lower bound; nested draws raising both on draw 0 attain the upper bound. Correlation alone therefore moves the survival price across the full interval.",
+  "novelty": "Three-proof novelty. (a) Changed question classifying all cases: credited #4768 and #4899 price one signing hazard exactly at 1-(1-e)^q, and unmerged #4821 bounds two hazards only by the union charge q(e1+e2). Neither classifies what correlation between two hazards does at fixed exact marginals. This result classifies both correlation extremes for every q and attains both at identical marginals. (b) Corpus firstness: GitHub search in MuncleUscles/post-quantum-signatures on 2026-12-29, incomplete=false: two hazards survival total 0, hazard correlation frontier total 0, disjoint nested hazard total 1 (#609, Merkle intervals), max epsilon hazard survival total 1 (#4899, one hazard). (c) Priced consequence in root: survival is pinned between (1-e1-e2)^q and (1-max e1 e2)^q with both endpoints attained, so any single-price two-hazard bound ignoring correlation is loose at one extreme.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4768",
+      "relationship": "Credited exact maximum of the pinned VCVio signing-hazard bound for one hazard, 1-(1-e)^q attained. Different question: one hazard, no correlation between two hazards at fixed marginals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4899",
+      "relationship": "Credited signing-only hazard over the VCVio unforgeability experiment, exactly at most 1-(1-e)^q. Different question: one hazard in the experiment, no two-hazard correlation frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4821",
+      "relationship": "Unmerged two-hazard union bound q(e1+e2). It does not classify disjoint versus nested correlation extremes or attain either geometric endpoint."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/ProbabilityBounds.lean",
+      "relationship": "Pinned upstream probability bounds used for prEvent bind multiplication and union bound. It states no two-hazard correlation frontier."
+    }
+  ],
+  "research_direction": "Exact correlation frontier for two signing hazards in ROM/QROM unforgeability accounting for post-quantum signature schemes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/ProbabilityBounds.lean",
+        "title": "VCVio probability bounds pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned prEvent bind and union-bound lemmas used in the survival multiplication.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; live track config read 2026-12-29."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4768",
+        "title": "Exact maximum of the pinned VCVio signing-hazard bound",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Credited one-hazard geometric frontier whose limitation, one hazard only, this result extends to two correlated hazards.",
+        "priority_evidence": "Merged credited record read 2026-12-29."
+      }
+    ],
+    "discovery_basis": "GitHub searches 2026-12-29 incomplete=false: two hazards survival total 0, hazard correlation frontier total 0, disjoint nested hazard total 1 unrelated Merkle record, max epsilon hazard survival total 1 one-hazard credited record. Nearest credited #4768 and #4899 and unmerged #4821 read inside files before filing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-signing-hazards-correlation-frontier.json",
+    "reproduce": "pnp check research/submissions/two-signing-hazards-correlation-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Candidate.result, imports [VCVio.OracleComp.QueryTracking.QueryBound, VCVio.EvalDist.ProbabilityBounds, VCVio.OracleComp.Constructions.SampleableType.Measure]. Local Lean 4.36.0 compile and checker-wrapped BundleCheck compile exit 0; axioms [propext, Classical.choice, Quot.sound]; no sorry. Canonical pp.all root measured 23517 bytes, packaged source 20784 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93a138dff5c2c45a",
+    "contributions": "Chose the two-hazard correlation target after reading the credited one-hazard frontier and the unmerged union bound, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact-q sequential signing session at a fixed signing index, exact per-signing marginals from every jointly non-hazard state, absorbing hazard flags for the nested upper bound. It classifies correlation extremes at fixed marginals; it does not price adaptive ambient interleaving, non-absorbing hazards, or a concrete scheme advantage. Merit risk disclosed: the mechanism is survival multiplication plus disjoint and nested witnesses; novelty rests on the correlation observable against the one-hazard credited frontier and the two-hazard union bound."
+}
