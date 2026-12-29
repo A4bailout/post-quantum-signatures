@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact counting-oracle multiplicity frontier: queryAll charges every repeat, count equals List.count",
+  "claim": "Candidate.result over pinned VCVio QueryImpl.withCounting and OracleSpec.queryAll (VCVio@de1c84d6, module VCVio.OracleComp.QueryTracking.CountingOracle.Core), complete over all query index types, oracle specs, Id handlers and query lists: the counting oracle run on spec.queryAll ts records exactly the multiplicity function fun t => ts.count t. Every occurrence is charged, repeats included, so the total charge is ts.length and [t,t] charges 2 where a distinct-only cache charges 1. Mechanism: induction on the list through withCounting_apply and QueryCount.single, pointwise Pi.single addition.",
+  "novelty": "Three-proof novelty. (b) Corpus firstness: GitHub search in MuncleUscles/post-quantum-signatures on 2026-12-29, incomplete=false: withCounting total 0, withCounting queryAll total 0; broader counting multiplicity query total 3 (#4809, #3663, #168), none on withCounting or queryAll. (a) Changed question: credited #5496 prices distinct-only cache cost and #5533 gives a bound iff; this classifies the exact multiplicity vector for every handler and every list, repeats included. (c) Priced consequence in root: the count of t is exactly ts.count t, so the total charge is exactly ts.length and [t,t] charges 2, not the distinct-only 1; query budgets that ignore repeats undercount by length minus distinct.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/CountingOracle/Core.lean",
+      "relationship": "Pinned upstream module defining QueryImpl.withCounting. It states no exact multiplicity classification for queryAll."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5496",
+      "relationship": "Credited distinct-only cache cost. Different observable: distinct queries, not exact multiplicity with repeats."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5533",
+      "relationship": "Credited bound iff. Different question: a bound predicate, not the exact recorded count function."
+    }
+  ],
+  "research_direction": "Exact counting-oracle multiplicity frontier for pinned VCVio query tracking",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/CountingOracle/Core.lean",
+        "title": "VCVio counting oracle pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; root stated directly over its QueryImpl.withCounting declaration, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; live track config read 2026-12-29."
+      }
+    ],
+    "discovery_basis": "GitHub searches 2026-12-29 incomplete=false: withCounting total 0, withCounting queryAll total 0, counting multiplicity query total 3 with none on this object."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/counting-oracle-queryall-multiplicity-frontier.json",
+    "reproduce": "pnp check research/submissions/counting-oracle-queryall-multiplicity-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Candidate.result, imports [VCVio.OracleComp.QueryTracking.CountingOracle.Core]. Local Lean 4.36.0 compile and checker-wrapped Bundle compile exit 0; standard axioms; no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93a138dff5c2c45a",
+    "contributions": "Chose the target after duplicate search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact multiplicity classification for the pinned withCounting handler on queryAll, all specs, handlers and lists. It prices recorded counts, not advantage, collision or programmed-oracle behaviour. Merit risk disclosed: the proof is list induction through the handler equation; novelty rests on corpus firstness for withCounting, the multiplicity observable against distinct-only and bound-iff neighbours, and the priced repeat charge in the root."
+}

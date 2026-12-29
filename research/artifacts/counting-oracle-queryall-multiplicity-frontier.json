@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.OracleComp.QueryTracking.CountingOracle.Core"
+  ],
+  "source": "/-!\n# Exact multiplicity frontier for the counting oracle on queryAll\n\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n-/\n\nnamespace Candidate\n\nopen OracleSpec OracleComp QueryImpl\n\n/-- Exact multiplicity frontier for pinned `QueryImpl.withCounting`\non `spec.queryAll`: every query occurrence is charged, so the\ncount of `t` is exactly `ts.count t`, repeats included, for\nevery handler and every query list. The priced total over all\nqueried indices is therefore exactly `ts.length`, and a repeat\n`[t, t]` charges 2 where a distinct-only cache charges 1. -/\ntheorem result {ι : Type} [DecidableEq ι]\n    {spec : OracleSpec ι} (so : QueryImpl spec Id) (ts : List ι) :\n    (WriterT.run (simulateQ so.withCounting (spec.queryAll ts))).2 =\n      fun t => ts.count t := by\n  induction ts with\n  | nil => funext t; rfl\n  | cons t ts ih =>\n    have h : spec.queryAll (t :: ts) =\n        (do let _ ← liftM (OracleSpec.query (spec := spec) t); spec.queryAll ts) := by\n      simp [OracleSpec.queryAll, List.forM_cons]\n    rw [h]\n    simp [QueryImpl.withCounting_apply]\n    funext x\n    simp only [OracleSpec.QueryCount.single, List.count_cons]\n    show (Multiplicative.ofAdd (Pi.single t 1) *\n      (WriterT.run (simulateQ so.withCounting\n        (spec.queryAll ts))).2 : Multiplicative (ι → Nat)) x = _\n    rw [ih]\n    show (Pi.single t (1 : Nat) : ι → Nat) x + ts.count x = _\n    by_cases hx : t = x <;> simp [hx, add_comm]\n\nend Candidate\n",
+  "theorem": "Candidate.result",
+  "dependencies": []
+}
